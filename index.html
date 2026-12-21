@@ -202,7 +202,7 @@
     <section class="latest-videos-section" aria-label="أحدث فيديوهات الشرح">
       <div class="latest-videos-head">
         <h2>🎥 أحدث فيديوهات الشرح</h2>
-        <p>شرح مرئي مبسّط لكل درس بطريقة قريبة منك — فيديوهات جديدة هتتضاف هنا باستمرار.</p>
+        <p>شرح مرئي مبسّط لكل درس وتجربة — <span id="latestVideosCount">فيديوهات</span> من قناة Funny Science، بتتفرّج عليها هنا على طول.</p>
       </div>
       <div class="latest-videos-grid" id="latestVideosGrid">
         <!-- كروت الفيديوهات بتتولّد من videos-data.js -->
@@ -216,30 +216,79 @@
       (function(){
         var grid = document.getElementById('latestVideosGrid');
         if (!grid || typeof videosData === 'undefined' || !Array.isArray(videosData)) return;
-        var SHOW = 3;
-        var pending = videosData
-          .filter(function(v){ return v && (v.status === 'published' || v.status === 'soon'); })
-          .sort(function(a, b){ return (a.order || 0) - (b.order || 0); })
-          .slice(0, SHOW);
 
+        var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+        var SHOW = 6;
+
+        function ar(n){ try { return Number(n).toLocaleString('ar-EG'); } catch (e) { return String(n); } }
         function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+        function formatDate(iso){
+          var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+          if (!m) return '';
+          return Number(m[3]) + ' ' + AR_MONTHS[Number(m[2]) - 1] + ' ' + m[1];
+        }
 
-        var cards = pending.map(function(v){
-          var dur = v.duration ? '<span class="latest-vid-duration">⏱ ' + esc(v.duration) + '</span>' : '';
-          var status = '<span class="latest-vid-status">' + (v.status === 'published' ? 'جاهز' : 'قريبًا') + '</span>';
-          // link-only: whole card navigates to the library page (no inline iframe on the homepage)
+        var items = videosData
+          .filter(function(v){ return v && v.kind === 'youtube' && v.videoId && v.status === 'published'; })
+          .sort(function(a, b){ return (a.order || 0) - (b.order || 0); });
+
+        if (!items.length) return;
+
+        var countEl = document.getElementById('latestVideosCount');
+        if (countEl) countEl.textContent = ar(items.length) + ' فيديو';
+
+        grid.innerHTML = items.slice(0, SHOW).map(function(v){
+          var dur = v.duration ? '<span class="latest-vid-duration">' + esc(v.duration) + '</span>' : '';
+          var date = v.publishedAt ? '<span class="latest-vid-date">' + esc(formatDate(v.publishedAt)) + '</span>' : '';
           return '' +
-            '<a href="videos.html" class="latest-vid-card">' +
-              '<div class="latest-vid-thumb">' +
-                '<div class="latest-vid-thumb-bg"><span class="latest-vid-emoji">🎬</span></div>' +
-                '<span class="latest-vid-play">▶</span>' +
-                dur + status +
-              '</div>' +
+            '<div class="latest-vid-card" data-video-id="' + esc(v.videoId) + '" data-title="' + esc(v.title) + '">' +
+              '<button type="button" class="latest-vid-thumb" aria-label="شغّل الفيديو: ' + esc(v.title) + '">' +
+                '<img class="latest-vid-img" src="' + esc(v.thumb) + '" alt="' + esc(v.title) + '" width="640" height="360" loading="lazy" decoding="async">' +
+                '<span class="latest-vid-play" aria-hidden="true">▶</span>' +
+                dur +
+              '</button>' +
               '<div class="latest-vid-title">' + esc(v.title) + '</div>' +
-            '</a>';
+              '<div class="latest-vid-meta">' + date + '</div>' +
+            '</div>';
         }).join('');
 
-        grid.innerHTML = cards;
+        // lazy embed: مفيش iframe قبل ما الطالب يدوس
+        var openCard = null;
+        function closeOpen(){
+          if (!openCard) return;
+          var btn = openCard.querySelector('.latest-vid-thumb');
+          var id = openCard.getAttribute('data-video-id');
+          var title = openCard.getAttribute('data-title');
+          if (btn) {
+            btn.innerHTML =
+              '<img class="latest-vid-img" src="images/videos/' + id + '.jpg" alt="' + esc(title) + '" width="640" height="360" loading="lazy" decoding="async">' +
+              '<span class="latest-vid-play" aria-hidden="true">▶</span>';
+            btn.disabled = false;
+          }
+          openCard = null;
+        }
+        grid.addEventListener('click', function(e){
+          var btn = e.target.closest('.latest-vid-thumb');
+          if (!btn) return;
+          var card = btn.closest('.latest-vid-card');
+          if (!card) return;
+          var id = card.getAttribute('data-video-id');
+          if (!id) return;
+          e.preventDefault();
+          if (openCard === card) return;
+          closeOpen();
+          var frame = document.createElement('iframe');
+          frame.className = 'latest-vid-frame';
+          frame.setAttribute('title', card.getAttribute('data-title') || 'فيديو شرح');
+          frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+          frame.setAttribute('allowfullscreen', '');
+          frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          frame.setAttribute('src', 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&autoplay=1&playsinline=1');
+          btn.innerHTML = '';
+          btn.appendChild(frame);
+          btn.disabled = true;
+          openCard = card;
+        });
       })();
     </script>
 

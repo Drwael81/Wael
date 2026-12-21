@@ -27,7 +27,8 @@ Wael/
 ├── quiz.html                      مشغّل الاختبار (يقرأ ?id= من quizzes-data.js)
 ├── quizzes-data.js                بيانات كل الاختبارات + قالب جاهز للنسخ داخله
 ├── videos.html                    مكتبة الفيديوهات — مولّدة تلقائيًا من videos-data.js (تشغيل YouTube lazy عند النقر)
-├── videos-data.js                 بيانات الفيديوهات (id/order/status/kind/videoUrl/…) — كلها قريبًا حتى تتوفر روابط حقيقية
+├── videos-data.js                 بيانات فيديوهات قناة يوتيوب (36 فيديو حقيقي) + وحدات التصنيف — المصدر الوحيد للكروت
+├── images/videos/                 صور الفيديوهات المصغّرة محليًا (640×360، اسم الملف = videoId.jpg)
 ├── site-config.js                 طبقة إعدادات مركزية (بنية فقط لمرونة مستقبلية — غير محمّلة في أي صفحة ولا تُغيّر أي نص)
 ├── site-enhance.js                تحسينات عامة (reveal عند التمرير، شريط التقدم…) — يُحمَّل بـdefer
 ├── manifest.json / icon-*.png     ملفات PWA
@@ -35,8 +36,8 @@ Wael/
 ```
 
 ### ملاحظة حول قسم «أحدث الفيديوهات» في الرئيسية
-- مولّد من `videos-data.js` عبر سكربت مضمن في `index.html` (link-only: كل كرت رابط إلى `videos.html`).
-- **لا iframe ولا تحميل فيديو في الرئيسية** — التشغيل الفعلي داخل `videos.html` فقط عبر lazy-embed عند النقر.
+- مولّد من `videos-data.js` عبر سكربت مضمن في `index.html`: أول 6 فيديوهات منشورة، بصور مصغّرة حقيقية ومدة وتاريخ.
+- التشغيل **lazy-embed** على `youtube-nocookie` عند الضغط على الكارت نفسه — مفيش iframe بيتحمّل قبل التفاعل.
 
 ## 2) خريطة الوحدات الـ21 ↔ التجارب الـ22
 
@@ -71,12 +72,14 @@ Wael/
 
 ## 5-ب) نظام الفيديوهات (V1–V5)
 - `videos-data.js` هو المصدر الوحيد؛ `videos.html` يبني البطاقات منه تلقائيًا.
-- الحقول: `id / order / status / title / desc / duration / lessonId / lessonHref / videoUrl / kind`.
+- الحقول: `id / order / unit / status / kind / videoId / videoUrl / thumb / title / titleEn / desc / duration / publishedAt / lessonId / lessonHref`.
 - `status` يدعم `published` / `draft` / `soon`؛ و`kind` يدعم `youtube` / `local` / `soon`.
-- **جميع الإدخالات حاليًا `soon`** (لا روابط حقيقية بعد) — لا تُضاف أي روابط وهمية.
-- **الرئيسية**: قسم «أحدث الفيديوهات» مولّد من `videosData` (أول 3 بالترتيب) وهو **link-only** (كل كرت رابط إلى `videos.html`). لا iframe ولا تحميل فيديو في الرئيسية إطلاقًا.
-- **`videos.html`**: التشغيل عبر **lazy-embed (YouTube)** عند النقر فقط — `toYouTubeEmbed()` يحوّل أي صيغة YouTube إلى `https://www.youtube-nocookie.com/embed/<ID>?rel=0`، ويُضاف `<iframe loading="lazy" title="..." allowfullscreen referrerpolicy="strict-origin-when-cross-origin">` عند النقر. لا iframe قبل التفاعل.
-- «وصفة» تفعيل فيديو حقيقي لاحقًا (بعد توفّر الروابط): غيّر في `videos-data.js` فقط → `status:"published"` + `videoUrl:"<رابط حقيقي>"` + `kind:"youtube"` + `duration` — ويشتغل كل شيء تلقائيًا في `videos.html` دون تعديل كود آخر.
+- `videoUnits` في نفس الملف تحدد وحدات التصنيف (٦ وحدات) اللي بتظهر كأزرار فلترة في `videos.html`؛ و`videoLessonTitles` تحوّل `lessonId` لعنوان عربي مختصر على الكارت.
+- **محتوى حالي**: 36 فيديو حقيقي من قناة «Funny Science By Dr Wael Aboagiza» على يوتيوب (`@drwael81`)، كلها `published` + `kind:"youtube"`، مرتبة الأحدث الأول زي ترتيب القناة. أي فيديو جديد على القناة مش بيتضاف تلقائيًا — بيتضاف بإدخال جديد هنا.
+- **الصور المصغّرة محلية** في `images/videos/<videoId>.jpg` (مقصوصة 16:9 ومصغّرة 640×360) — مفيش أي طلب لجوجل قبل ما الطالب يدوس على الفيديو.
+- **الرئيسية**: قسم «أحدث الفيديوهات» مولّد من `videosData` (أول 6 منشورة بالترتيب) بصور حقيقية، والتشغيل inline بنفس lazy-embed. مفيش iframe قبل التفاعل.
+- **`videos.html`**: التشغيل عبر **lazy-embed (YouTube)** عند النقر فقط على `https://www.youtube-nocookie.com/embed/<videoId>?rel=0&autoplay=1&playsinline=1` — يُضاف `<iframe allowfullscreen referrerpolicy="strict-origin-when-cross-origin">` عند النقر، وبيتقفل تلقائيًا لما الطالب يفتح فيديو تاني. لا iframe قبل التفاعل.
+- «وصفة» إضافة فيديو جديد: نزّل صورته في `images/videos/<videoId>.jpg` ← ضيف Object في `videos-data.js` (نفس الحقول) ← خلاص، الكارت يظهر تلقائيًا في الصفحتين.
 
 ## 5-ج) نظام Science Craft (ألعاب العلوم)
 - **`science-craft-data.js`** هو البيان المركزي (أحادي المصدر): `id / title / file / description / category / topic / difficulty / status / scoringType / maxScore / icon`. منه تتولّد: صفحة `science-craft.html` + عدّاد الألعاب في الرئيسية (`[data-sc-count]`).

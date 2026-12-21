@@ -34,7 +34,7 @@
   }
 
   .wrap{max-width:1180px; margin:0 auto; padding:44px 20px 70px;}
-  header.page-head{ text-align:center; margin-bottom:40px; }
+  header.page-head{ text-align:center; margin-bottom:30px; }
   .eyebrow{
     display:inline-block; font-family:'Cairo', sans-serif; font-weight:700; font-size:13px;
     color:var(--ink-soft); background:#fff; border:1px solid rgba(30,42,51,0.12);
@@ -42,90 +42,122 @@
   }
   h1{
     font-family:'Cairo', sans-serif; font-weight:900;
-    font-size:clamp(28px,4.5vw,42px); margin:0 0 14px;
+    font-size:clamp(26px,4.5vw,42px); margin:0 0 14px;
   }
-  .page-head p{ color:var(--ink-soft); font-size:15.5px; max-width:620px; margin:0 auto; }
+  .page-head p{ color:var(--ink-soft); font-size:15.5px; max-width:620px; margin:0 auto; line-height:1.8; }
+  .videos-count{
+    display:inline-flex; align-items:center; gap:7px;
+    margin-top:16px; padding:7px 18px; border-radius:999px;
+    background:rgba(36,86,122,0.09); color:var(--liquid);
+    font-family:'Cairo', sans-serif; font-weight:800; font-size:14px;
+  }
 
+  /* ---------- filter chips ---------- */
+  .video-filters{
+    display:flex; gap:9px; flex-wrap:wrap; justify-content:center;
+    margin:0 auto 30px; max-width:900px;
+  }
+  .filter-chip{
+    font-family:'Cairo', sans-serif; font-weight:700; font-size:13px;
+    color:var(--ink); background:#fff; cursor:pointer;
+    border:1px solid rgba(30,42,51,0.14);
+    padding:8px 16px; border-radius:999px;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .filter-chip:hover{ border-color:var(--liquid); color:var(--liquid); }
+  .filter-chip.is-active{ background:var(--liquid); border-color:var(--liquid); color:#fff; }
+  .filter-chip .chip-count{ opacity:.65; font-size:12px; margin-inline-start:5px; }
+
+  /* ---------- video grid ---------- */
   .video-grid{
-    display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
     gap:22px;
   }
+  .video-empty{
+    grid-column:1/-1; text-align:center; color:var(--ink-soft);
+    padding:40px 10px; font-size:15px;
+  }
 
-  /* ---------- video card ---------- */
   .video-card{
     background:var(--card-bg); border-radius:18px; box-shadow:var(--shadow);
-    padding:0 0 22px; text-decoration:none; color:var(--ink);
     display:flex; flex-direction:column;
     border-top:6px solid var(--liquid);
     overflow:hidden;
     transition: transform .15s ease;
   }
   .video-card:hover{ transform:translateY(-3px); }
+  .video-card[hidden]{ display:none !important; }
 
   .video-thumb{
     position:relative; width:100%; aspect-ratio:16/9;
-    overflow:hidden; display:flex; align-items:center; justify-content:center;
+    padding:0; margin:0; border:0; cursor:pointer;
+    background:#0E1A22; display:block; overflow:hidden;
   }
-  .video-thumb-bg{
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    background: linear-gradient(135deg, var(--liquid), var(--gas));
+  .video-thumb:focus-visible{ outline:3px solid rgba(36,86,122,0.5); outline-offset:2px; }
+  .video-thumb-img{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; display:block;
   }
-  .thumb-emoji{ font-size:60px; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.2)); }
   .video-play{
-    position:absolute;
+    position:absolute; inset-inline-start:50%; top:50%; transform:translate(50%,-50%);
     width:56px; height:56px; border-radius:50%;
     background:rgba(255,255,255,0.92);
     display:flex; align-items:center; justify-content:center;
-    font-size:22px; color:var(--liquid);
-    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+    font-size:21px; color:var(--liquid);
+    box-shadow:0 6px 18px rgba(0,0,0,0.28);
+    pointer-events:none;
+    transition: transform .15s ease, background .15s ease;
   }
+  .video-thumb:hover .video-play{ transform:translate(50%,-50%) scale(1.08); background:#fff; }
   .video-duration{
     position:absolute; bottom:8px; inset-inline-start:8px;
-    background:rgba(0,0,0,0.7); color:#fff;
+    background:rgba(0,0,0,0.72); color:#fff;
     font-family:'Cairo', sans-serif; font-weight:700; font-size:11.5px;
     padding:2px 8px; border-radius:6px;
+    pointer-events:none;
   }
-  .video-status{
-    position:absolute; top:8px; inset-inline-end:8px;
-    background:rgba(20,35,43,0.72); color:#fff;
-    font-family:'Cairo', sans-serif; font-weight:800; font-size:11.5px;
-    padding:4px 12px; border-radius:999px;
-    letter-spacing:.3px;
-  }
-
-  .video-body{ padding:16px 18px 0; display:flex; flex-direction:column; flex:1; }
-  .video-title{ font-family:'Cairo', sans-serif; font-weight:800; font-size:17px; margin-bottom:8px; }
-  .video-desc{ font-size:13.5px; color:var(--ink-soft); line-height:1.7; margin-bottom:16px; }
-
-  .video-footer{
-    margin-top:auto; padding:0 18px;
-    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
-  }
-  .video-lesson-link{
-    font-family:'Cairo', sans-serif; font-weight:700; font-size:11.5px;
-    color:var(--ink); background:rgba(29,111,224,0.08);
-    border:1px solid rgba(29,111,224,0.2);
-    padding:3px 12px; border-radius:999px;
-    text-decoration:none;
-    transition: background .15s ease, color .15s ease;
-  }
-  .video-lesson-link:hover{ background:var(--liquid); color:#fff; }
-  .video-cta{
-    font-family:'Cairo', sans-serif; font-weight:800; font-size:13px;
-    color:var(--liquid);
-  }
-
-  /* ready-to-embed future state (published + videoUrl) — unused now */
-  .video-card.is-live .video-play{ background:var(--gas); color:#fff; }
-  .video-card.is-live .video-status{ background:var(--gas); }
-  .video-card.is-live .video-cta{ color:var(--gas); }
   .video-frame{
     position:absolute; inset:0; width:100%; height:100%;
     border:0;
   }
 
+  .video-body{ padding:14px 16px 0; display:flex; flex-direction:column; flex:1; }
+  .video-title{
+    font-family:'Cairo', sans-serif; font-weight:800; font-size:16px;
+    margin:0 0 7px; line-height:1.55;
+  }
+  .video-desc{ font-size:13px; color:var(--ink-soft); line-height:1.7; margin:0 0 12px; }
+
+  .video-footer{
+    margin-top:auto; padding:0 16px 16px;
+    display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+  }
+  .video-lesson-link{
+    font-family:'Cairo', sans-serif; font-weight:700; font-size:11.5px;
+    color:var(--ink); background:rgba(29,111,224,0.08);
+    border:1px solid rgba(29,111,224,0.2);
+    padding:4px 11px; border-radius:999px;
+    text-decoration:none;
+    transition: background .15s ease, color .15s ease;
+  }
+  .video-lesson-link:hover{ background:var(--liquid); color:#fff; }
+  .video-date{
+    font-family:'Cairo', sans-serif; font-weight:700; font-size:11.5px;
+    color:var(--ink-soft);
+  }
+
   footer.site-footer{
     text-align:center; padding:26px 20px 40px; color:var(--ink-soft); font-size:13px;
+  }
+
+  /* ---------- mobile (390px الأول) ---------- */
+  @media (max-width:560px){
+    .wrap{ padding:26px 14px 54px; }
+    .video-grid{ grid-template-columns:1fr; gap:16px; }
+    .video-filters{ justify-content:center; gap:7px; }
+    .filter-chip{ font-size:12.5px; padding:7px 13px; }
+    .video-title{ font-size:15.5px; }
+    .video-play{ width:48px; height:48px; font-size:18px; }
   }
 </style>
 <!-- Design System (Phase 1) -->
@@ -162,10 +194,16 @@
     <header class="page-head">
       <span class="eyebrow">فيديوهات الشرح التعليمي</span>
       <h1>شوف الشرح، افهم أوضح</h1>
-      <p>فيديوهات شرح مبسّطة لكل درس، بطريقة قريبة منك ومن التجارب — فيديوهات جديدة هتتضاف هنا قريبًا.</p>
+      <p>كل تجارب وشرح المنهج بالفيديو من قناة <strong>Funny Science By Dr Wael Aboagiza</strong> — دوس على أي فيديو وهو يشتغل هنا على طول، من غير ما تسيب الصفحة.</p>
+      <div class="videos-count" id="videosCount" hidden>
+        <span aria-hidden="true">🎬</span>
+        <span><span id="videosCountNum">٠</span> فيديو</span>
+      </div>
     </header>
 
-    <div class="video-grid" id="videoGrid">
+    <div class="video-filters" id="videoFilters" aria-label="تصفية الفيديوهات حسب الوحدة"></div>
+
+    <div class="video-grid" id="videoGrid" aria-live="polite">
       <!-- كروت الفيديوهات بتتولّد ديناميكيًا من videos-data.js -->
     </div>
   </div>
@@ -176,9 +214,16 @@
 <script>
   (function(){
     const grid = document.getElementById('videoGrid');
+    const filtersEl = document.getElementById('videoFilters');
+    const countBox = document.getElementById('videosCount');
+    const countNum = document.getElementById('videosCountNum');
     if (!grid || typeof videosData === 'undefined' || !Array.isArray(videosData)) return;
 
-    const STATUS_LABEL = { published: 'جاهز', draft: 'مسودة', soon: 'قريبًا' };
+    const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+    function ar(n){
+      try { return Number(n).toLocaleString('ar-EG'); } catch (e) { return String(n); }
+    }
 
     function escapeHtml(s){
       return String(s == null ? '' : s)
@@ -186,85 +231,133 @@
         .replace(/"/g, '&quot;');
     }
 
-    const cards = videosData
+    function formatDate(iso){
+      const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return '';
+      return Number(m[3]) + ' ' + AR_MONTHS[Number(m[2]) - 1] + ' ' + m[1];
+    }
+
+    const units = (typeof videoUnits !== 'undefined' && Array.isArray(videoUnits)) ? videoUnits : [];
+    const unitTitle = {};
+    units.forEach(u => { unitTitle[u.id] = u.title; });
+
+    const lessonTitles = (typeof videoLessonTitles !== 'undefined') ? videoLessonTitles : {};
+
+    const items = videosData
       .filter(v => v && (v.status === 'published' || v.status === 'soon'))
-      .sort((a, b) => (a.order || 0) - (b.order || 0))
-      .map(v => {
-        const live = v.status === 'published' && !!v.videoUrl;
-        const dur = v.duration
-          ? '<span class="video-duration">⏱ ' + escapeHtml(v.duration) + '</span>'
-          : '';
-        const status = '<span class="video-status">' + (STATUS_LABEL[v.status] || 'قريبًا') + '</span>';
-        const lesson = v.lessonHref && v.lessonId
-          ? '<a href="' + escapeHtml(v.lessonHref) + '" class="video-lesson-link">درس: ' + escapeHtml(v.lessonId.replace(/^lesson-/, '')) + '</a>'
-          : '';
-        // when live, whole card opens the built-in lazy embed instead of navigating
-        const cta = live ? 'شاهد الآن ▶' : 'الفيديو قريبًا';
-        const dataAttrs =
-          ' data-status="' + escapeHtml(v.status || 'soon') + '"' +
-          ' data-kind="' + escapeHtml(v.kind || '') + '"' +
-          ' data-video-url="' + escapeHtml(v.videoUrl || '') + '"' +
-          ' data-lesson-href="' + escapeHtml(v.lessonHref || '') + '"';
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
 
-        return (
-          '<div class="video-card' + (live ? ' is-live' : '') + '"' + dataAttrs + '>' +
-            '<div class="video-thumb">' +
-              '<div class="video-thumb-bg"><span class="thumb-emoji">🎬</span></div>' +
-              (live
-                ? ''
-                : '<span class="video-play">▶</span>') +
-              dur +
-              status +
-            '</div>' +
-            '<div class="video-body">' +
-              '<div class="video-title">' + escapeHtml(v.title) + '</div>' +
-              '<div class="video-desc">' + escapeHtml(v.desc || '') + '</div>' +
-            '</div>' +
-            '<div class="video-footer">' +
-              lesson +
-              '<span class="video-cta">' + cta + '</span>' +
-            '</div>' +
-          '</div>'
-        );
-      }).join('');
+    const playable = items.filter(v => v.kind === 'youtube' && v.videoId);
 
-    grid.innerHTML = cards;
+    if (countBox && playable.length) {
+      countNum.textContent = ar(playable.length);
+      countBox.hidden = false;
+    }
 
-    // --- Lazy-embed: YouTube (click-to-load) ---
-    // Converts any common YouTube URL form into a privacy-enhanced nocookie embed.
-    // No iframe / network load happens before the student clicks Play.
-    function toYouTubeEmbed(url){
-      if (!url) return '';
-      const m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|v\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-      if (m && m[1]) {
-        return 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0';
+    // ---------- filter chips ----------
+    if (filtersEl && units.length) {
+      const chips = [{ id: 'all', title: 'الكل', emoji: '🎬', n: items.length }].concat(
+        units.map(u => ({
+          id: u.id, title: u.title, emoji: u.emoji,
+          n: items.filter(v => v.unit === u.id).length
+        })).filter(u => u.n > 0)
+      );
+      filtersEl.innerHTML = chips.map((c, i) =>
+        '<button type="button" class="filter-chip' + (i === 0 ? ' is-active' : '') + '" data-unit="' + escapeHtml(c.id) + '">' +
+          escapeHtml(c.title) + '<span class="chip-count">' + ar(c.n) + '</span>' +
+        '</button>'
+      ).join('');
+
+      filtersEl.addEventListener('click', function(e){
+        const btn = e.target.closest('.filter-chip');
+        if (!btn) return;
+        const unit = btn.getAttribute('data-unit');
+        filtersEl.querySelectorAll('.filter-chip').forEach(b => b.classList.toggle('is-active', b === btn));
+        grid.querySelectorAll('.video-card').forEach(card => {
+          card.hidden = !(unit === 'all' || card.getAttribute('data-unit') === unit);
+        });
+      });
+    }
+
+    // ---------- cards ----------
+    function cardHtml(v){
+      const live = v.kind === 'youtube' && !!v.videoId;
+      const thumbSrc = v.thumb || (v.videoId ? 'https://i.ytimg.com/vi/' + v.videoId + '/hqdefault.jpg' : '');
+      const dur = v.duration ? '<span class="video-duration">' + escapeHtml(v.duration) + '</span>' : '';
+      const lessonLabel = v.lessonId ? (lessonTitles[v.lessonId] || '') : '';
+      const lesson = (v.lessonHref && lessonLabel)
+        ? '<a class="video-lesson-link" href="' + escapeHtml(v.lessonHref) + '">📚 ' + escapeHtml(lessonLabel) + '</a>'
+        : '<span></span>';
+      const date = v.publishedAt ? '<span class="video-date">' + escapeHtml(formatDate(v.publishedAt)) + '</span>' : '';
+
+      const thumbInner = live
+        ? '<img class="video-thumb-img" src="' + escapeHtml(thumbSrc) + '" alt="' + escapeHtml(v.title) + '" width="640" height="360" loading="lazy" decoding="async">' +
+          '<span class="video-play" aria-hidden="true">▶</span>' + dur
+        : '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#24567A,#1E8A72);font-size:46px;">🎬</div>' +
+          '<span class="video-play" aria-hidden="true">▶</span>';
+
+      const thumbTag = live
+        ? '<button type="button" class="video-thumb" aria-label="شغّل الفيديو: ' + escapeHtml(v.title) + '">' + thumbInner + '</button>'
+        : '<div class="video-thumb">' + thumbInner + '</div>';
+
+      return (
+        '<article class="video-card' + (live ? ' is-live' : '') + '" data-unit="' + escapeHtml(v.unit || '') + '"' +
+          ' data-video-id="' + escapeHtml(v.videoId || '') + '" data-title="' + escapeHtml(v.title) + '">' +
+          thumbTag +
+          '<div class="video-body">' +
+            '<h3 class="video-title">' + escapeHtml(v.title) + '</h3>' +
+            '<p class="video-desc">' + escapeHtml(v.desc || '') + '</p>' +
+          '</div>' +
+          '<div class="video-footer">' + lesson + date + '</div>' +
+        '</article>'
+      );
+    }
+
+    grid.innerHTML = items.length
+      ? items.map(cardHtml).join('')
+      : '<p class="video-empty">الفيديوهات هتتضاف هنا قريبًا.</p>';
+
+    // ---------- lazy embed (youtube-nocookie) ----------
+    // مفيش iframe بيتحمّل غير بعد ضغطة الطالب — الصفحة بتفتح بالصور بس.
+    let openCard = null;
+
+    function restoreOpenCard(){
+      if (!openCard) return;
+      const btn = openCard.querySelector('.video-thumb');
+      const id = openCard.getAttribute('data-video-id');
+      const title = openCard.getAttribute('data-title');
+      const durEl = openCard.querySelector('.video-duration');
+      const dur = durEl ? durEl.outerHTML : '';
+      if (btn) {
+        btn.innerHTML =
+          '<img class="video-thumb-img" src="images/videos/' + id + '.jpg" alt="' + escapeHtml(title) + '" width="640" height="360" loading="lazy" decoding="async">' +
+          '<span class="video-play" aria-hidden="true">▶</span>' + dur;
+        btn.disabled = false;
       }
-      // If the URL is already a (http/https) embed URL, keep it as-is (safe absolute).
-      return /^https?:\/\//.test(url) ? url : '';
+      openCard = null;
     }
 
     grid.addEventListener('click', function(e){
-      const card = e.target.closest('[data-video-url]');
+      const btn = e.target.closest('.video-thumb');
+      if (!btn) return;
+      const card = btn.closest('.video-card');
       if (!card) return;
-      const url = card.getAttribute('data-video-url');
-      const kind = card.getAttribute('data-kind');
-      if (!url || kind === 'soon') return; // soon cards stay lightweight; no embed
+      const id = card.getAttribute('data-video-id');
+      if (!id) return;
       e.preventDefault();
-      const embedSrc = toYouTubeEmbed(url);
-      if (!embedSrc) return; // defensive: ignore unparseable / invented values
-      const thumb = card.querySelector('.video-thumb');
-      if (!thumb || thumb.querySelector('iframe')) return;
+      if (openCard === card) return;
+      restoreOpenCard();
       const frame = document.createElement('iframe');
       frame.className = 'video-frame';
-      frame.setAttribute('title', (card.querySelector('.video-title') || {}).textContent || 'فيديو شرح');
-      frame.setAttribute('loading', 'lazy');
+      frame.setAttribute('title', card.getAttribute('data-title') || 'فيديو شرح');
+      frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
       frame.setAttribute('allowfullscreen', '');
       frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
-      frame.setAttribute('src', embedSrc);
-      thumb.innerHTML = '';
-      thumb.appendChild(frame);
-      card.classList.add('is-live');
+      frame.setAttribute('src', 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&autoplay=1&playsinline=1');
+      btn.innerHTML = '';
+      btn.appendChild(frame);
+      btn.disabled = true;
+      openCard = card;
     });
   })();
 </script>
