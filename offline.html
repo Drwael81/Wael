@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14232B">
+<title>لا يوجد اتصال · مختبر العلوم الممتع</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --ink: #14232B;
+    --paper: #EEF1EA;
+    --green: #2E8B6F;
+    --soft: rgba(20, 35, 43, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    background: radial-gradient(120% 90% at 50% 0%, #f7f9f4 0%, var(--paper) 55%, #e4e9df 100%);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .card {
+    width: 100%;
+    max-width: 460px;
+    background: #fff;
+    border: 1px solid var(--soft);
+    border-radius: 26px;
+    padding: 30px 24px 26px;
+    box-shadow: 0 24px 60px rgba(20, 35, 43, 0.10);
+  }
+  .flask {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 16px;
+    border-radius: 24px;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    line-height: 1;
+  }
+  h1 { font-size: 22px; margin: 0 0 10px; letter-spacing: -0.2px; }
+  p { font-size: 15px; line-height: 1.9; color: rgba(20, 35, 43, 0.72); margin: 0 0 8px; }
+  .hint { font-size: 13px; color: rgba(20, 35, 43, 0.55); }
+  button {
+    margin: 18px 0 6px;
+    width: 100%;
+    border: 0;
+    border-radius: 16px;
+    padding: 15px 18px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    color: #fff;
+    background: var(--green);
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(46, 139, 111, 0.28);
+  }
+  button:active { transform: scale(0.985); }
+  .links {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--soft);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .links a {
+    display: block;
+    padding: 12px 10px;
+    border-radius: 14px;
+    background: #f4f7f2;
+    border: 1px solid var(--soft);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .links a:active { background: #e9efe6; }
+  .status { margin-top: 14px; font-size: 12.5px; color: rgba(20, 35, 43, 0.45); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="flask">
+      <svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+        <defs><clipPath id="flaskClip"><path d="M26 8h12v12l10 25a7 7 0 0 1-6.5 9.6H22.5A7 7 0 0 1 16 45L26 20Z"/></clipPath></defs>
+        <path d="M26 8h12v12l10 25a7 7 0 0 1-6.5 9.6H22.5A7 7 0 0 1 16 45L26 20Z" fill="#ffffff"/>
+        <g clip-path="url(#flaskClip)"><rect x="10" y="38" width="44" height="20" fill="#2E8B6F"/></g>
+        <circle cx="30" cy="45" r="2" fill="#ffffff" opacity="0.92"/>
+        <circle cx="37" cy="50" r="1.6" fill="#ffffff" opacity="0.8"/>
+      </svg>
+    </div>
+    <h1>مفيش اتصال بالإنترنت</h1>
+    <p>الصفحة دي لسه مش محفوظة على جهازك. ولّع النت وجرّب تاني، وبعد أول فتحة الموقع هيشتغل أوفلاين لوحده.</p>
+    <p class="hint">الصفحات اللي فتحتها قبل كده بتشتغل عادي من غير نت.</p>
+    <button type="button" onclick="retry()">جرّب تاني</button>
+    <div class="links">
+      <a href="index.html">🏠 الرئيسية</a>
+      <a href="experiments.html">🧪 التجارب</a>
+      <a href="lessons.html">📚 الدروس</a>
+      <a href="quizzes.html">📝 الاختبارات</a>
+      <a href="videos.html">🎬 الفيديوهات</a>
+      <a href="study-materials.html">📄 مذكرات</a>
+    </div>
+    <div class="status" id="status">لو النت رجع، الصفحة هتفتح لوحدها.</div>
+  </main>
+  <script>
+    function retry() {
+      if (navigator.onLine) { location.href = 'index.html'; }
+      else { location.reload(); }
+    }
+    window.addEventListener('online', function () {
+      document.getElementById('status').textContent = 'النت رجع ✔ بنحمّل الصفحة…';
+      setTimeout(retry, 600);
+    });
+  </script>
+  <script src="offline-init.js" defer></script>
+</body>
+</html>
