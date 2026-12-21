@@ -23,6 +23,8 @@
 <!-- Lessons + Quizzes data layers — لعدّادات الرئيسية الديناميكية -->
 <script src="lessons-data.js"></script>
 <script src="quizzes-data.js"></script>
+<!-- الاختبارات الأربعة (١٠٠ سؤال) — نفس المصدر اللي بتقرأ منه صفحة الاختبارات -->
+<script src="science-tests-data.js"></script>
 <!-- Video Learning data layer — قسم أحدث الفيديوهات في الرئيسية -->
 <script src="videos-data.js"></script>
 <!-- Science Craft manifest + نظام النقاط الموحّد -->
@@ -312,17 +314,25 @@
     var scCount = arrLen(scienceCraftData);
     if (scCount) setAll('[data-sc-count]', ar(scCount));
 
-    // عدّاد الاختبارات والأسئلة — من quizzesData
+    // عدّاد الاختبارات والأسئلة — من المصدرين: quizzesData (الاختبارات القصيرة) + scienceTestsData (الأربعة × ١٠٠ سؤال)
+    var quizCount = 0, questionTotal = 0;
     if (typeof quizzesData !== 'undefined' && Array.isArray(quizzesData)) {
-      var quizCount = 0, questionTotal = 0;
       for (var j = 0; j < quizzesData.length; j++) {
         var q = quizzesData[j];
         if (!q) continue;
         if (Array.isArray(q.questions) && q.questions.length) { quizCount++; questionTotal += q.questions.length; }
       }
-      if (quizCount) setAll('[data-quizzes-count]', ar(quizCount));
-      if (questionTotal) setAll('[data-questions-count]', ar(questionTotal));
     }
+    if (typeof scienceTestsData !== 'undefined' && Array.isArray(scienceTestsData)) {
+      for (var k = 0; k < scienceTestsData.length; k++) {
+        var t = scienceTestsData[k];
+        if (!t) continue;
+        quizCount++;
+        questionTotal += (t.questions || 0);
+      }
+    }
+    if (quizCount) setAll('[data-quizzes-count]', ar(quizCount));
+    if (questionTotal) setAll('[data-questions-count]', ar(questionTotal));
 
     // التجارب المميزة — 3 فقط
     var grid = document.getElementById('featuredGrid');

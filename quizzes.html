@@ -140,36 +140,32 @@
       <span class="unit-label">الوحدة الأولى: المادة والطاقة</span>
     </div>
 
-    <div class="quiz-grid" style="margin-bottom:22px;">
-      <a href="science-test-100.html" class="quiz-card" style="border-top-color:var(--gas);">
-        <div class="quiz-icon">🔬📝</div>
-        <div class="quiz-count">100 سؤال</div>
-        <div class="quiz-title">اختبار العلوم التفاعلي — حالة المادة والطاقة</div>
-        <div class="quiz-desc">اختبار شامل يغطي 100 سؤال من أسئلة المحافظات ٢٠٢٦ — وحدة المادة والطاقة.</div>
-        <div class="quiz-cta">ابدأ الاختبار ←</div>
-      </a>
-      <a href="science-test-lesson2-100.html" class="quiz-card" style="border-top-color:var(--liquid);">
-        <div class="quiz-icon">🧪📝</div>
-        <div class="quiz-count">100 سؤال</div>
-        <div class="quiz-title">اختبار الدرس الثاني — الانصهار والغليان وتحوّلات المادة</div>
-        <div class="quiz-desc">اختبار شامل يغطي 100 سؤال من أسئلة المحافظات ٢٠٢٦ — الانصهار والغليان وتحوّلات المادة.</div>
-        <div class="quiz-cta">ابدأ الاختبار ←</div>
-      </a>
-      <a href="science-test-lesson3-100.html" class="quiz-card" style="border-top-color:var(--gas);">
-        <div class="quiz-icon">🌡️📝</div>
-        <div class="quiz-count">100 سؤال</div>
-        <div class="quiz-title">اختبار الدرس الثالث — النظام ودرجة الحرارة والحرارة النوعية</div>
-        <div class="quiz-desc">اختبار شامل يغطي 100 سؤال من أسئلة المحافظات ٢٠٢٦ — النظام ودرجة الحرارة والحرارة النوعية.</div>
-        <div class="quiz-cta">ابدأ الاختبار ←</div>
-      </a>
-      <a href="science-test-lesson4-100.html" class="quiz-card" style="border-top-color:var(--solid);">
-        <div class="quiz-icon">🔥📝</div>
-        <div class="quiz-count">100 سؤال</div>
-        <div class="quiz-title">اختبار الدرس الرابع — الانتقال الحراري والموصلية والحمل والشعاع</div>
-        <div class="quiz-desc">اختبار شامل يغطي 100 سؤال من أسئلة المحافظات ٢٠٢٦ — الانتقال الحراري والموصلية والحمل والشعاع.</div>
-        <div class="quiz-cta">ابدأ الاختبار ←</div>
-      </a>
+    <div class="quiz-grid" style="margin-bottom:22px;" id="scienceTestsGrid">
+      <!-- الكروت بتتولّد من science-tests-data.js (نفس المصدر اللي الرئيسية بتقرأ منه العدّاد) -->
     </div>
+
+    <script src="science-tests-data.js"></script>
+    <script>
+      (function () {
+        var grid = document.getElementById('scienceTestsGrid');
+        if (!grid) return;
+        if (typeof scienceTestsData === 'undefined' || !Array.isArray(scienceTestsData) || !scienceTestsData.length) {
+          grid.innerHTML = '';
+          return;
+        }
+        grid.innerHTML = scienceTestsData.slice()
+          .sort(function (a, b) { return (a.order || 0) - (b.order || 0); })
+          .map(function (t) {
+            return '<a href="' + t.href + '" class="quiz-card" style="border-top-color:' + t.color + ';">' +
+              '<div class="quiz-icon">' + t.icon + '</div>' +
+              '<div class="quiz-count">' + t.questions + ' سؤال</div>' +
+              '<div class="quiz-title">' + t.title + '</div>' +
+              '<div class="quiz-desc">' + t.desc + '</div>' +
+              '<div class="quiz-cta">ابدأ الاختبار ←</div>' +
+            '</a>';
+          }).join('');
+      })();
+    </script>
 
     <h3 class="section-title">اختبارات إضافية — فهمك</h3>
 
