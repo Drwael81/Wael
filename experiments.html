@@ -63,6 +63,14 @@
 
     <!-- ============ filter chips ============ -->
     <section class="filter-section" aria-label="تصفية التجارب">
+      <!-- ============ بحث في التجارب ============ -->
+      <div class="exp-search">
+        <span class="exp-search-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="expSearchInput" class="exp-search-input" placeholder="ابحث باسم التجربة أو الموضوع… مثال: حرق السكر" autocomplete="off" aria-label="ابحث في التجارب" aria-describedby="expSearchHint">
+        <button type="button" id="expSearchClear" class="exp-search-clear" aria-label="مسح البحث" hidden>✕</button>
+      </div>
+      <p class="exp-search-hint" id="expSearchHint" aria-live="polite"></p>
+
       <div class="filter-chips" id="filterChips" role="group" aria-label="التصنيفات">
         <button class="chip active" data-filter="all">الكل</button>
       </div>
@@ -1324,6 +1332,125 @@
 <script src="assets/js/experiments/18-exp20-convection-loop.js"></script>
 <script src="assets/js/experiments/19-exp20-candle-tubes.js"></script>
 <script src="assets/js/experiments/20-exp21-radiation.js"></script>
+
+<style>
+  /* ===== بحث فهرس التجارب ===== */
+  .exp-search{position:relative;display:flex;align-items:center;gap:8px;max-width:560px;margin:0 auto 10px;}
+  .exp-search-icon{position:absolute;inset-inline-start:14px;font-size:17px;opacity:.65;pointer-events:none;line-height:1}
+  .exp-search-input{width:100%;min-height:48px;padding:12px 44px;border-radius:14px;border:1px solid rgba(30,42,51,.18);background:#fff;color:#1E2A33;font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;font-size:16px;box-shadow:0 6px 18px rgba(30,42,51,.06);outline:none;}
+  .exp-search-input:focus{border-color:#1E8A72;box-shadow:0 0 0 3px rgba(30,138,114,.16)}
+  .exp-search-input::-webkit-search-cancel-button{display:none}
+  .exp-search-clear{position:absolute;inset-inline-end:8px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(30,42,51,.08);color:#1E2A33;font-size:15px;cursor:pointer;line-height:1;}
+  .exp-search-clear:hover{background:rgba(30,42,51,.16)}
+  .exp-search-hint{max-width:560px;margin:0 auto 14px;text-align:center;font-size:14px;color:#5B6B72;min-height:20px;}
+  .cat-card.search-hidden{display:none !important;}
+  .exp-no-results{display:none;max-width:560px;margin:8px auto 26px;padding:18px;border-radius:14px;background:#fff;border:1px dashed rgba(30,42,51,.22);text-align:center;color:#5B6B72;font-size:15px;}
+  .exp-no-results.show{display:block}
+  /* ===== زر التجربة اللي بعدها ===== */
+  .next-exp-wrap{display:flex;justify-content:center;margin:26px 0 6px}
+  .next-exp-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:14px;background:#1E2A33;color:#F3F7F5;text-decoration:none;font-weight:700;font-size:15px;font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;box-shadow:0 8px 20px rgba(30,42,51,.18);max-width:100%;text-align:center;}
+  .next-exp-btn:hover,.next-exp-btn:focus-visible{background:#1E8A72;color:#fff;outline:none}
+  .next-exp-btn .next-exp-num{opacity:.75;font-weight:600;font-size:13px}
+  @media (max-width:420px){.next-exp-btn{width:100%;justify-content:center;font-size:14px;padding:14px 16px}}
+</style>
+
+<div class="exp-no-results" id="expNoResults">مفيش تجربة بالاسم ده. جرّب كلمة أقصر، زي «انتشار» أو «حرق».</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============ ١) البحث في فهرس التجارب ============ */
+  var input = document.getElementById('expSearchInput');
+  var clearBtn = document.getElementById('expSearchClear');
+  var hint = document.getElementById('expSearchHint');
+  var noResults = document.getElementById('expNoResults');
+  var grid = document.getElementById('catalogGrid');
+
+  function arNum(n) { try { return Number(n).toLocaleString('ar-EG'); } catch (e) { return String(n); } }
+
+  function normalize(txt) {
+    return String(txt || '')
+      .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, '')
+      .replace(/\u0640/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/\u0624/g, '\u0648')
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  function runSearch() {
+    if (!input || !grid) return;
+    var q = normalize(input.value);
+    var cardsList = grid.querySelectorAll('.cat-card');
+    var shown = 0;
+    for (var i = 0; i < cardsList.length; i++) {
+      var card = cardsList[i];
+      var inCategory = !card.classList.contains('cat-card-hidden');
+      var match = !q || normalize(card.textContent).indexOf(q) !== -1;
+      card.classList.toggle('search-hidden', !match);
+      if (inCategory && match) shown++;
+    }
+    if (clearBtn) clearBtn.hidden = !q;
+    if (noResults) noResults.classList.toggle('show', !!q && shown === 0);
+    if (hint) {
+      if (!q) hint.textContent = '';
+      else if (shown === 0) hint.textContent = 'مفيش نتائج لكلمة «' + input.value.trim() + '»';
+      else hint.textContent = 'لقينا ' + arNum(shown) + ' تجربة فيها «' + input.value.trim() + '»';
+    }
+  }
+
+  if (input && grid) {
+    var timer = null;
+    input.addEventListener('input', function () {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(runSearch, 120);
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { input.value = ''; runSearch(); }
+    });
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        input.focus();
+        runSearch();
+      });
+    }
+    var chips = document.getElementById('filterChips');
+    if (chips) chips.addEventListener('click', function () { setTimeout(runSearch, 0); });
+    runSearch();
+  }
+
+  /* ============ ٢) زر «التجربة اللي بعدها» آخر كل تجربة مدمجة ============ */
+  if (typeof experimentsData === 'undefined' || !Array.isArray(experimentsData)) return;
+
+  var byOrder = {};
+  experimentsData.forEach(function (e) { if (e && e.order) byOrder[e.order] = e; });
+
+  var sections = document.querySelectorAll('section.experiment[id^="exp-"]');
+  for (var s = 0; s < sections.length; s++) {
+    var sec = sections[s];
+    if (sec.querySelector('.next-exp-wrap')) continue;
+    var m = sec.id.match(/^exp-(\d+)$/);
+    if (!m) continue;
+    var next = byOrder[parseInt(m[1], 10) + 1];
+    if (!next) continue;
+    var href = next.file ? next.file : ('experiments.html#exp-' + next.order);
+    var wrap = document.createElement('div');
+    wrap.className = 'next-exp-wrap';
+    wrap.innerHTML = '<a class="next-exp-btn" href="' + href + '">' +
+        '<span>التجربة اللي بعدها: ' + next.title + '</span>' +
+        '<span class="next-exp-num">(' + next.order + ')</span>' +
+        '<span aria-hidden="true">←</span></a>';
+    sec.appendChild(wrap);
+  }
+})();
+</script>
 
 </body>
 </html>
