@@ -30,6 +30,10 @@
         var conn = navigator.connection || {};
         if (conn.saveData) return; /* المستخدم مفعّل توفير البيانات */
 
+        /* على الشبكة البطيئة نحمّل الصفحات بس، والصور تتحمّل وقت فتح الصفحة */
+        var type = conn.effectiveType || '';
+        var slow = type === 'slow-2g' || type === '2g' || type === '3g';
+
         var last = 0;
         try { last = parseInt(localStorage.getItem(STAMP_KEY) || '0', 10) || 0; } catch (e) {}
         if (Date.now() - last < WARM_EVERY) return;
@@ -37,7 +41,7 @@
         navigator.serviceWorker.ready.then(function (reg) {
           var target = navigator.serviceWorker.controller || reg.active;
           if (!target) return;
-          target.postMessage({ type: 'WARM' });
+          target.postMessage({ type: 'WARM', images: !slow });
           try { localStorage.setItem(STAMP_KEY, String(Date.now())); } catch (e) {}
         }).catch(function () {});
       } catch (e) {}

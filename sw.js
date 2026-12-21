@@ -306,10 +306,14 @@ function warmOne(url) {
   }).catch(function () { return null; });
 }
 
-function warmAll() {
+var IMAGE_RE = /\.(png|jpe?g|webp|gif|svg|ico)$/i;
+
+function warmAll(includeImages) {
   if (warmRunning) return Promise.resolve();
   warmRunning = true;
-  var queue = WARM.slice();
+  var queue = WARM.filter(function (url) {
+    return includeImages !== false || !IMAGE_RE.test(url);
+  });
   function worker() {
     if (!queue.length) return Promise.resolve();
     var url = queue.shift();
@@ -348,7 +352,7 @@ self.addEventListener('activate', function (event) {
 self.addEventListener('message', function (event) {
   var data = event.data || {};
   if (data.type === 'WARM') {
-    event.waitUntil(warmAll());
+    event.waitUntil(warmAll(data.images));
   }
   if (data.type === 'SKIP_WAITING') {
     self.skipWaiting();
