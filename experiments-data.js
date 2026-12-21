@@ -57,5 +57,6 @@ const experimentsData = [
   { id: 'exp-47', order: 47, file: 'exp47-leaves-flasks.html', category: 'biology',            title: 'أوراق وقوارير',                          topic: 'الأوراق والقوارير · تبادل الغازات' },
   { id: 'exp-48', order: 48, file: 'exp48-photosynthesis-respiration.html', category: 'biology',            title: 'البناء والتنفس معاً',                     topic: 'البناء الضوئي والتنفس' },
   { id: 'exp-49', order: 49, file: 'exp49-methylene-blue.html', category: 'biology',            title: 'ميثيلين بلو',                             topic: 'التنفس في الكائنات الحية' },
-  { id: 'exp-50', order: 50, featured: true, file: 'exp50-sodium-acetate.html', category: 'chemical-reactions', title: 'أسيتات الصوديوم',                          topic: 'تجمد فوري · تغير كيميائي فيزيائي' }
+  { id: 'exp-50', order: 50, featured: true, file: 'exp50-sodium-acetate.html', category: 'chemical-reactions', title: 'أسيتات الصوديوم',                          topic: 'تجمد فوري · تغير كيميائي فيزيائي' },
+  { id: 'exp-51', order: 51, file: 'exp51-photosynthesis-sim.html', category: 'biology',        title: 'محاكاة البناء الضوئي',                    topic: 'البناء الضوئي · محاكاة تفاعلية' },
 ];

@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14232B">
+<title>تجربة ٥١ · محاكاة البناء الضوئي · مختبر العلوم الممتع</title>
+<meta name="description" content="محاكاة تفاعلية للبناء الضوئي: حرّك الضوء وثاني أكسيد الكربون والماء وشوف معدل الأكسجين والجلوكوز، والعامل المحدد.">
+<link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="assets/css/experiments.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ==========================================================================
+   تجربة البناء الضوئي — أنماط خاصة بالصفحة فقط (كل الكلاسات مبدوءة بـ ps-)
+   بتستخدم توكنز style.css بتاعة الموقع (--ink, --paper, --solid, --liquid, --gas)
+   ========================================================================== */
+
+.ps-hero{ text-align:center; padding: 18px 6px 6px; }
+.ps-title{
+  font-family: var(--font-head); font-weight: 900;
+  font-size: clamp(26px, 5vw, 40px); margin: 14px 0 10px; color: var(--ink);
+}
+.ps-sub{
+  max-width: 760px; margin: 0 auto; font-size: 15px; line-height: 1.95; color: var(--ink-soft);
+}
+
+.ps-tabs{
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin: 22px 0 20px;
+}
+.ps-tabs .chip{ font-size:14px; }
+.ps-tabs .chip.is-on{
+  background: linear-gradient(135deg, var(--solid), var(--liquid));
+  color:#fff; border-color: transparent;
+}
+
+.ps-panel{ display:none; }
+.ps-panel.is-on{ display:block; animation: ps-fade .25s ease; }
+@keyframes ps-fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+/* ---------- الشبكة ---------- */
+.ps-grid{ display:grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items:start; }
+@media (max-width: 900px){ .ps-grid{ grid-template-columns: 1fr; } }
+
+/* ---------- المسرح ---------- */
+.ps-stage{
+  background:#fff; border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  padding: 12px; border: 1px solid rgba(20,35,43,0.06);
+}
+.ps-stage svg{ display:block; width:100%; height:auto; border-radius: 16px; }
+.ps-legend{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding: 10px 4px 4px; }
+.ps-chip{ font-family: var(--font-head); font-weight:700; font-size:12px; border-radius:999px; padding:3px 12px; }
+.ps-chip-co2{ background:#E4F0FA; color:#1D6FE0; }
+.ps-chip-water{ background:#E2F5F3; color:#0B7A70; }
+.ps-chip-o2{ background:#FDECE6; color:#B84F14; }
+.ps-chip-glc{ background:#F8ECD6; color:#8A5A16; }
+
+/* ---------- الجانب: قاعدة + مؤشرات + متحكمات ---------- */
+.ps-side{ display:flex; flex-direction:column; gap:12px; }
+
+.ps-rule{
+  background:#fff; border-radius: var(--radius-md); box-shadow: var(--shadow);
+  padding: 12px 16px; text-align:center; font-family: var(--font-head); font-weight:800;
+  font-size: 15px; color: var(--ink); border:1px solid rgba(20,35,43,0.06);
+}
+.ps-rule-tag{
+  display:inline-block; margin-inline-start:8px; font-size:13px; font-weight:700;
+  background: color-mix(in srgb, var(--solid) 12%, #fff); color: var(--solid);
+  border-radius:999px; padding:2px 12px;
+}
+
+.ps-meters{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+.ps-meter{
+  background:#fff; border-radius: var(--radius-md); box-shadow: var(--shadow);
+  padding: 10px 14px; border:1px solid rgba(20,35,43,0.06);
+}
+.ps-meter-head{ display:flex; align-items:baseline; justify-content:space-between; gap:6px; font-size:13px; color: var(--ink-soft); }
+.ps-meter-head b{ font-family: var(--font-head); font-size:24px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ps-track{ height:10px; border-radius:999px; background:#E9EEF0; margin-top:8px; overflow:hidden; }
+.ps-fill{ display:block; height:100%; width:0%; border-radius:999px; transition: width .18s linear; }
+.ps-fill-o2{ background: linear-gradient(90deg, var(--solid), #E07B3E); }
+.ps-fill-glc{ background: linear-gradient(90deg, #E0A64A, #B87A14); }
+
+.ps-ctrl{
+  background:#fff; border-radius: var(--radius-md); box-shadow: var(--shadow);
+  padding: 12px 16px; border:1px solid rgba(20,35,43,0.06);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ps-ctrl.is-limiting{
+  border-color: var(--solid);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--solid) 18%, transparent), var(--shadow);
+}
+.ps-ctrl label{ display:flex; align-items:center; gap:8px; font-family: var(--font-head); font-weight:800; font-size:15px; color: var(--ink); }
+.ps-dot{ width:11px; height:11px; border-radius:50%; display:inline-block; flex:none; }
+.ps-row{ display:flex; align-items:center; gap:12px; margin-top:6px; }
+.ps-row output{
+  min-width:46px; text-align:center; font-family: var(--font-head); font-weight:800; font-size:17px;
+  color: var(--liquid); background: color-mix(in srgb, var(--liquid) 10%, #fff);
+  border-radius:10px; padding:2px 6px; font-variant-numeric: tabular-nums;
+}
+
+.ps-ctrl input[type=range]{ -webkit-appearance:none; appearance:none; flex:1; width:100%; height:34px; background:transparent; margin:0; }
+.ps-ctrl input[type=range]::-webkit-slider-runnable-track{ height:10px; border-radius:999px; background:#E4EBEE; }
+.ps-ctrl input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none; width:26px; height:26px; border-radius:50%;
+  background: var(--liquid); border:4px solid #fff; box-shadow: 0 1px 5px rgba(16,32,40,.28); margin-top:-8px;
+}
+.ps-ctrl input[type=range]::-moz-range-track{ height:10px; border-radius:999px; background:#E4EBEE; }
+.ps-ctrl input[type=range]::-moz-range-thumb{ width:24px; height:24px; border:4px solid #fff; border-radius:50%; background: var(--liquid); }
+
+.ps-ghost{
+  border:1.5px dashed rgba(20,35,43,0.20); background:#fff; color: var(--ink-soft);
+  border-radius: var(--radius-md); font-family: var(--font-head); font-weight:700; font-size:14px;
+  padding: 11px; cursor:pointer;
+}
+.ps-hidden{ display:none; }
+.ps-hidden.is-open{ display:block; }
+
+.ps-reset{
+  border:1.5px solid rgba(20,35,43,0.14); background:#fff; color: var(--ink);
+  border-radius: var(--radius-md); font-family: var(--font-head); font-weight:800; font-size:15px;
+  padding: 12px 18px; cursor:pointer; transition: transform .1s ease, border-color .15s ease;
+}
+.ps-reset:hover{ border-color: var(--liquid); color: var(--liquid); }
+.ps-reset:active{ transform: scale(.98); }
+
+/* ---------- الشرح ---------- */
+.ps-card{
+  background:#fff; border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  padding: 22px 20px; margin-bottom: 18px; border:1px solid rgba(20,35,43,0.06);
+}
+.ps-equation{ text-align:center; padding-top: 26px; }
+.ps-eq-side{ font-family: var(--font-head); font-weight:900; font-size: clamp(20px, 3.4vw, 26px); direction: ltr; color: var(--ink); }
+.ps-eq-side .ps-op{ color:#A9BAC1; font-weight:700; font-size: 19px; margin: 0 4px; }
+.ps-eq-mid{ display:flex; align-items:center; justify-content:center; gap:10px; padding: 10px 0; }
+.ps-eq-cond{
+  font-family: var(--font-head); font-weight:800; font-size:13.5px; color: var(--solid);
+  background: color-mix(in srgb, var(--solid) 10%, #fff); border-radius:999px; padding: 4px 16px;
+}
+.ps-eq-down{
+  width:0; height:0; border-inline-start:8px solid transparent; border-inline-end:8px solid transparent;
+  border-top:12px solid #B9C7CE;
+}
+
+.ps-points{ list-style:none; margin:0 0 18px; padding:0; display:grid; gap:12px; }
+.ps-points li{
+  background:#fff; border-radius: var(--radius-md); box-shadow: var(--shadow);
+  border:1px solid rgba(20,35,43,0.06); border-inline-start: 5px solid var(--gas);
+  padding: 14px 18px; font-size: 15.5px; line-height: 1.95; color: var(--ink);
+}
+.ps-points b{ color: var(--gas); font-weight:800; }
+.ps-points em{ font-style:normal; color: var(--liquid); font-weight:700; direction:ltr; unicode-bidi:isolate; }
+
+.ps-tbl{ width:100%; border-collapse:collapse; font-size:15px; }
+.ps-tbl th, .ps-tbl td{ border-bottom:1px solid #EDF1F3; padding: 11px 10px; text-align:right; vertical-align:top; }
+.ps-tbl th{ background:#F7FAFB; color: var(--liquid); font-family: var(--font-head); font-size:13.5px; }
+.ps-tbl tr:last-child td{ border-bottom:0; }
+.ps-tbl td:first-child{ font-family: var(--font-head); font-weight:800; white-space:nowrap; color: var(--ink); }
+
+/* ---------- الأسئلة ---------- */
+.ps-q{
+  background:#fff; border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  padding: 20px; margin-bottom: 14px; border:1px solid rgba(20,35,43,0.06);
+}
+.ps-q-title{ font-family: var(--font-head); font-weight:800; font-size:16.5px; color: var(--ink); margin-bottom: 12px; }
+.ps-q-title span{ color: var(--solid); margin-inline-end:6px; }
+.ps-opt{
+  display:block; width:100%; text-align:right; font-family: var(--font-body); font-size:16px;
+  background:#F7FAFB; border:1.5px solid #E3EBEE; border-radius: 14px;
+  padding: 13px 16px; margin-bottom: 9px; color: var(--ink); cursor:pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.ps-opt:hover{ border-color: var(--liquid); }
+.ps-opt.correct{ background:#E8F7F4; border-color: var(--gas); color:#0B7A70; font-weight:800; }
+.ps-opt.wrong{ background:#FDEDE6; border-color: var(--solid); color:#9C3F0E; font-weight:800; }
+.ps-opt[disabled]{ cursor: default; }
+.ps-fb{
+  display:none; font-size:14.5px; line-height:1.9; color: var(--ink-soft);
+  background:#F7FAFB; border-radius: 12px; padding: 11px 14px; margin-top: 4px;
+}
+.ps-fb.is-shown{ display:block; }
+
+.ps-quiz-foot{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top: 6px; }
+.ps-score{
+  font-family: var(--font-head); font-weight:800; color: var(--liquid);
+  background: color-mix(in srgb, var(--liquid) 10%, #fff); border-radius:999px; padding: 8px 18px;
+  direction:ltr; unicode-bidi:isolate; font-variant-numeric: tabular-nums;
+}
+
+.ps-note{ text-align:center; color: var(--ink-soft); font-size: 12.5px; margin: 26px 0 0; }
+
+/* ---------- موبايل ---------- */
+@media (max-width: 560px){
+  .ps-meters{ grid-template-columns: 1fr; }
+  .ps-card{ padding: 18px 14px; }
+  .ps-points li{ padding: 12px 14px; font-size: 15px; }
+  .ps-tabs .chip{ padding: 8px 12px; font-size: 13px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand" aria-label="الرئيسية">
+        <span class="brand-mark">🧪</span>
+        <span class="brand-text">
+          <span class="brand-url">www.</span>2nd Prep. Funny Science lab
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="experiments.html" class="active">🧪 التجارب</a>
+        <a href="lessons.html">📚 الدروس</a>
+        <a href="quizzes.html">📝 الاختبارات</a>
+        <a href="science-craft.html">🎮 Science Craft</a>
+        <a href="videos.html">🎥 الفيديوهات</a>
+        <a href="study-materials.html">📚 الملازم الدراسية</a>
+        <a href="mystery-lab.html">🕵️ Mystery Lab</a>
+      </nav>
+      <span class="credit">By #Dr_Wael_Aboagiza</span>
+    </div>
+  </div>
+
+<a id="top"></a>
+
+<main class="wrap">
+
+  <header class="ps-hero">
+    <div class="catalog-hero-badge">تجربة ٥١ · الأحياء · البناء الضوئي</div>
+    <h1 class="ps-title">البناء الضوئي</h1>
+    <p class="ps-sub">
+      حرّك شدة الضوء وثاني أكسيد الكربون والماء، وشوف الأكسجين والجلوكوز بيتكوّنوا قدامك.
+      السرعة بتقف عند أقل عامل متوفر — والعامل ده هو اللي بنسميه «العامل المحدد».
+    </p>
+  </header>
+
+  <div class="ps-tabs" role="tablist">
+    <button type="button" class="chip is-on" data-panel="ps-panel-sim" role="tab">المحاكاة</button>
+    <button type="button" class="chip" data-panel="ps-panel-explain" role="tab">الشرح</button>
+    <button type="button" class="chip" data-panel="ps-panel-quiz" role="tab">جرّب بنفسك</button>
+  </div>
+
+  <!-- ================= المحاكاة ================= -->
+  <section class="ps-panel is-on" id="ps-panel-sim">
+    <div class="ps-grid">
+
+      <div class="ps-stage">
+        <svg id="scene" viewBox="0 0 320 280" preserveAspectRatio="xMidYMid meet" role="img" aria-label="رسم متحرك للبناء الضوئي">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#EAF6FF"/>
+              <stop offset="100%" stop-color="#FBF3DF"/>
+            </linearGradient>
+            <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7FD48C"/>
+              <stop offset="100%" stop-color="#2E9E5B"/>
+            </linearGradient>
+            <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E3CFA9"/>
+              <stop offset="100%" stop-color="#CBB186"/>
+            </linearGradient>
+            <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFE07A" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#FFE07A" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <rect x="0" y="0" width="320" height="280" rx="18" fill="url(#sky)"/>
+
+          <g id="sunGroup" transform="translate(252,54)">
+            <circle r="46" fill="url(#sunGlow)"/>
+            <g id="sunRays"></g>
+            <circle r="22" fill="#FFC23D"/>
+            <circle r="22" fill="none" stroke="#FFB01F" stroke-width="2"/>
+          </g>
+
+          <path d="M0 236 Q60 226 160 232 Q250 237 320 228 L320 280 L0 280 Z" fill="url(#soil)"/>
+          <g stroke="#B08D5B" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M150 240 q-4 16 -20 24"/>
+            <path d="M150 240 q6 14 22 22"/>
+            <path d="M150 240 q-1 18 -2 30"/>
+          </g>
+
+          <path d="M150 236 C150 210 150 196 150 178" stroke="#2E9E5B" stroke-width="9" fill="none" stroke-linecap="round"/>
+
+          <g id="leafGroup">
+            <path d="M150 178 C112 172 92 148 96 116 C126 104 152 118 156 146 C158 160 156 170 150 178 Z" fill="url(#leafGrad)"/>
+            <path d="M150 176 C136 156 124 138 104 122" stroke="#1F7A45" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.55"/>
+            <path d="M138 158 L122 152 M132 146 L116 142 M126 134 L112 132" stroke="#1F7A45" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.45"/>
+            <g id="chloro" transform="translate(126,140) rotate(-32)">
+              <ellipse rx="22" ry="13" fill="#37B45F" stroke="#1F7A45" stroke-width="1.6"/>
+              <g id="grana"></g>
+            </g>
+          </g>
+
+          <g id="co2Layer"></g>
+          <g id="waterLayer"></g>
+          <g id="o2Layer"></g>
+
+          <g id="glucoseGroup" transform="translate(196,206)">
+            <path d="M0 0 h52" stroke="#C77B24" stroke-width="4" stroke-linecap="round"/>
+            <path d="M52 0 l-8 -6 v12 z" fill="#C77B24"/>
+            <g transform="translate(30,-20)">
+              <rect x="-26" y="-12" width="52" height="22" rx="11" fill="#F6D79B"/>
+              <text x="0" y="4" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#7A4B12">جلوكوز</text>
+            </g>
+          </g>
+        </svg>
+
+        <div class="ps-legend">
+          <span class="ps-chip ps-chip-co2">CO₂ داخل</span>
+          <span class="ps-chip ps-chip-water">H₂O من الجذور</span>
+          <span class="ps-chip ps-chip-o2">O₂ خارج</span>
+          <span class="ps-chip ps-chip-glc">جلوكوز / نشا</span>
+        </div>
+      </div>
+
+      <div class="ps-side">
+
+        <div class="ps-rule">
+          <span class="ps-rule-text">أقل عامل هو اللي بيحدد السرعة</span>
+          <span class="ps-rule-tag" id="limitTag">—</span>
+        </div>
+
+        <div class="ps-meters">
+          <div class="ps-meter">
+            <div class="ps-meter-head"><span>معدل الأكسجين O₂</span><b id="o2Val">0</b></div>
+            <div class="ps-track"><i id="o2Bar" class="ps-fill ps-fill-o2"></i></div>
+          </div>
+          <div class="ps-meter">
+            <div class="ps-meter-head"><span>معدل الجلوكوز</span><b id="glcVal">0</b></div>
+            <div class="ps-track"><i id="glcBar" class="ps-fill ps-fill-glc"></i></div>
+          </div>
+        </div>
+
+        <div class="ps-ctrl" id="ctrl-light">
+          <label for="sLight"><span class="ps-dot" style="background:#B84F14"></span>شدة الضوء</label>
+          <div class="ps-row">
+            <input type="range" id="sLight" min="0" max="100" value="90">
+            <output id="vLight">90</output>
+          </div>
+        </div>
+
+        <div class="ps-ctrl" id="ctrl-co2">
+          <label for="sCo2"><span class="ps-dot" style="background:#1D6FE0"></span>ثاني أكسيد الكربون</label>
+          <div class="ps-row">
+            <input type="range" id="sCo2" min="0" max="100" value="60">
+            <output id="vCo2">60</output>
+          </div>
+        </div>
+
+        <div class="ps-ctrl" id="ctrl-water">
+          <label for="sWater"><span class="ps-dot" style="background:#0E9488"></span>الماء</label>
+          <div class="ps-row">
+            <input type="range" id="sWater" min="0" max="100" value="80">
+            <output id="vWater">80</output>
+          </div>
+        </div>
+
+        <button type="button" class="ps-ghost" id="tempToggle" aria-expanded="false">درجة الحرارة (اختياري) ▾</button>
+
+        <div class="ps-ctrl ps-hidden" id="ctrl-temp">
+          <label for="sTemp"><span class="ps-dot" style="background:#7C5CD6"></span>درجة الحرارة (°م)</label>
+          <div class="ps-row">
+            <input type="range" id="sTemp" min="0" max="50" value="30">
+            <output id="vTemp">30</output>
+          </div>
+        </div>
+
+        <button type="button" class="ps-reset" id="resetBtn">↺ إعادة ضبط</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= الشرح ================= -->
+  <section class="ps-panel" id="ps-panel-explain">
+    <div class="ps-card ps-equation">
+      <div class="ps-eq-side">6CO<sub>2</sub> <span class="ps-op">+</span> 6H<sub>2</sub>O</div>
+      <div class="ps-eq-mid">
+        <span class="ps-eq-cond">الضوء + الكلوروفيل</span>
+        <span class="ps-eq-down"></span>
+      </div>
+      <div class="ps-eq-side">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> <span class="ps-op">+</span> 6O<sub>2</sub></div>
+    </div>
+
+    <ul class="ps-points">
+      <li>النبات بياخد <b>ثاني أكسيد الكربون</b> <em>CO₂</em> من الهوا عن طريق <b>الثغور</b> <em>Stomata</em> اللي على سطح الورقة.</li>
+      <li>وبياخد <b>الماء</b> <em>H₂O</em> من التربة بالجذور، ويوصّله للورقة في <b>العروق</b> <em>Veins</em>.</li>
+      <li>جوه الورقة فيه <b>بلاستيدات خضراء</b> <em>Chloroplast</em>، وجواها صبغة <b>الكلوروفيل</b> <em>Chlorophyll</em> اللي بتلقط ضوء الشمس.</li>
+      <li>ضوء الشمس بيفكّك الماء، والطاقة بتتخزن في <em>ATP</em> و <em>NADPH</em> جاهزة للاستخدام.</li>
+      <li>الطاقة دي بتحوّل <em>CO₂</em> ل<b>جلوكوز</b> <em>Glucose</em>، والزايد بيتخزن <b>نشا</b> <em>Starch</em>.</li>
+      <li>الأكسجين <em>O₂</em> بيطلع من فكّ الماء وبيخرج من الثغور.</li>
+      <li>لو أي عامل قلّ، هو اللي بيحدد السرعة: <b>العامل المحدد</b> <em>Limiting factor</em>.</li>
+    </ul>
+
+    <div class="ps-card">
+      <table class="ps-tbl">
+        <thead><tr><th>العامل</th><th>بيأثر إزاي</th></tr></thead>
+        <tbody>
+          <tr><td>شدة الضوء</td><td>ضوء أكتر ← طاقة أكتر (ATP وNADPH) ← سرعة أكبر، لحد حد معين</td></tr>
+          <tr><td>CO₂</td><td>المادة الخام للكربون؛ لو قلّ، الجلوكوز بيقل</td></tr>
+          <tr><td>الماء</td><td>مصدر الهيدروجين والأكسجين؛ لو قلّ، فكّ الماء بيقف</td></tr>
+          <tr><td>الحرارة</td><td>الإنزيمات ليها درجة مثالية (~30°م)، والسخونة الزيادة بتوقفها</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= جرّب بنفسك ================= -->
+  <section class="ps-panel" id="ps-panel-quiz">
+    <div id="quizBox"></div>
+    <div class="ps-quiz-foot">
+      <span class="ps-score" id="quizScore">0 / 3</span>
+      <button type="button" class="ps-reset" id="quizReset">↺ جرّب تاني</button>
+    </div>
+  </section>
+
+  <p class="ps-note">مختبر العلوم الممتع · الصف الثاني الإعدادي · تجربة تفاعلية بدون إنترنت</p>
+</main>
+
+
+<footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-wrap">
+          <div class="footer-brand">🧪 www.2nd Prep. Funny Science lab</div>
+          <div class="footer-tagline">Science is better when you experiment.</div>
+        </div>
+        <div class="footer-credit">By #Dr_Wael_Aboagiza</div>
+      </div>
+      <nav class="footer-links">
+        <a href="#top">الرئيسية</a>
+        <a href="experiments.html">التجارب</a>
+        <a href="lessons.html">الدروس</a>
+        <a href="quizzes.html">الاختبارات</a>
+        <a href="science-craft.html">Science Craft</a>
+        <a href="https://whatsapp.com/channel/0029VbBAp9MFMqrg4r1h8x06" target="_blank" rel="noopener">واتساب</a>
+        <a href="https://t.me/secondprepfunnyscience" target="_blank" rel="noopener">تليجرام</a>
+      </nav>
+      <div class="footer-bottom">
+        <a href="mailto:drwael81@gmail.com" class="footer-email">drwael81@gmail.com</a>
+        <span class="footer-copy">© 2026 2nd Prep Funny Science Lab</span>
+      </div>
+      <div class="footer-counter">
+        <!-- hitwebcounter Code START -->
+        <a href="https://www.hitwebcounter.com/work-hours-calculator" target="_blank" rel="noopener" title="Counter Hours">
+        <img src="https://www.hitwebcounter.com/counter/counter.php?page=21513575&amp;style=0001&amp;nbdigits=5&amp;type=page" alt="Counter Hours" decoding="async" style="border:0;max-width:100%;height:auto;" />
+        </a>
+        <!-- hitwebcounter Code END -->
+      </div>
+    </div>
+  </footer>
+
+<script>
+/* محرك الحساب — قواعد علمية بسيطة وقابلة للاختبار */
+(function (global) {
+  'use strict';
+
+  function clamp(v, a, b) {
+    v = Number(v);
+    if (isNaN(v)) v = a;
+    return Math.max(a, Math.min(b, v));
+  }
+
+  /* تأثير الحرارة: منحنى حول الدرجة المثالية 30°م (نشاط الإنزيمات) */
+  function tempFactor(t) {
+    t = clamp(t, 0, 50);
+    var f = 100 * Math.exp(-Math.pow(t - 30, 2) / (2 * 100));
+    return clamp(Math.round(f), 0, 100);
+  }
+
+  var ORDER = ['light', 'co2', 'water', 'temp'];
+  var NAMES = {
+    light: 'شدة الضوء',
+    co2: 'ثاني أكسيد الكربون',
+    water: 'الماء',
+    temp: 'درجة الحرارة'
+  };
+
+  /* العامل المحدد = أقل عامل. المعدل = أقل عامل (مش المجموع) */
+  function calcRate(s) {
+    s = s || {};
+    var f = {
+      light: clamp(s.light, 0, 100),
+      co2: clamp(s.co2, 0, 100),
+      water: clamp(s.water, 0, 100),
+      temp: tempFactor(s.temp === undefined ? 30 : s.temp)
+    };
+    var rate = f.light;
+    var limiting = 'light';
+    for (var i = 1; i < ORDER.length; i++) {
+      var k = ORDER[i];
+      if (f[k] < rate) { rate = f[k]; limiting = k; }
+    }
+    return {
+      rate: Math.round(rate),
+      oxygen: Math.round(rate),
+      glucose: Math.round(rate),
+      factors: f,
+      limiting: limiting,
+      limitingName: NAMES[limiting]
+    };
+  }
+
+  global.Engine = { calcRate: calcRate, tempFactor: tempFactor, clamp: clamp, NAMES: NAMES };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* مشهد البناء الضوئي المتحرك — SVG + requestAnimationFrame */
+window.PhotoScene = (function () {
+  'use strict';
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = null, raf = null, running = false;
+  var parts = [];
+  var acc = { co2: 0, water: 0, o2: 0 };
+  var lastT = 0, clock = 0;
+  var state = { light: 70, co2: 70, water: 70, temp: 30 };
+  var rate = 70;
+
+  function el(name, attrs) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) if (attrs.hasOwnProperty(k)) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  /* ---------- بناء عناصر ثابتة ---------- */
+  function buildRays() {
+    var g = svg.querySelector('#sunRays');
+    if (!g || g.childNodes.length) return;
+    for (var i = 0; i < 10; i++) {
+      var a = (Math.PI * 2 / 10) * i;
+      var r1 = 27, r2 = 36;
+      g.appendChild(el('line', {
+        x1: Math.cos(a) * r1, y1: Math.sin(a) * r1,
+        x2: Math.cos(a) * r2, y2: Math.sin(a) * r2,
+        stroke: '#FFC23D', 'stroke-width': 4, 'stroke-linecap': 'round'
+      }));
+    }
+  }
+
+  function buildGrana() {
+    var g = svg.querySelector('#grana');
+    if (!g || g.childNodes.length) return;
+    var pos = [[-11, -3], [-3, 3], [5, -4], [12, 2], [-6, -6], [9, 6]];
+    for (var i = 0; i < pos.length; i++) {
+      g.appendChild(el('ellipse', {
+        cx: pos[i][0], cy: pos[i][1], rx: 3.4, ry: 2.4,
+        fill: '#1F7A45', opacity: 0.85
+      }));
+    }
+  }
+
+  /* ---------- الجزيئات ---------- */
+  function spawnCO2() {
+    var g = svg.querySelector('#co2Layer');
+    var y = rnd(58, 104);
+    var node = el('g', { opacity: 0 });
+    node.appendChild(el('circle', { r: 11, fill: '#E4F0FA', stroke: '#8FC4E6', 'stroke-width': 1.4 }));
+    var t = el('text', {
+      x: 0, y: 4, 'text-anchor': 'middle', 'font-size': 10,
+      'font-family': 'sans-serif', fill: '#2C6E9B', 'font-weight': 'bold'
+    });
+    t.textContent = 'CO₂';
+    node.appendChild(t);
+    node.setAttribute('transform', 'translate(316,' + y + ')');
+    g.appendChild(node);
+    parts.push({ kind: 'co2', node: node, x: 316, y: y, t: 0, dur: rnd(2.0, 2.8) });
+  }
+
+  function spawnWater() {
+    var g = svg.querySelector('#waterLayer');
+    var x = rnd(140, 160);
+    var node = el('circle', {
+      r: 5.2, fill: '#8FD3F4', stroke: '#3D9BE9', 'stroke-width': 1.2, opacity: 0
+    });
+    node.setAttribute('transform', 'translate(' + x + ',262)');
+    g.appendChild(node);
+    parts.push({ kind: 'water', node: node, x: x, y: 262, t: 0, dur: rnd(2.2, 2.9) });
+  }
+
+  function spawnO2() {
+    var g = svg.querySelector('#o2Layer');
+    var x = rnd(104, 150), y = rnd(108, 132);
+    var node = el('g', { opacity: 0 });
+    node.appendChild(el('circle', { r: 7.5, fill: 'rgba(255,255,255,.92)', stroke: '#7FB8DE', 'stroke-width': 1.4 }));
+    var t = el('text', {
+      x: 0, y: 3.6, 'text-anchor': 'middle', 'font-size': 9,
+      'font-family': 'sans-serif', fill: '#B5482F', 'font-weight': 'bold'
+    });
+    t.textContent = 'O₂';
+    node.appendChild(t);
+    node.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+    g.appendChild(node);
+    parts.push({ kind: 'o2', node: node, x: x, y: y, t: 0, dur: rnd(2.4, 3.4), drift: rnd(-16, 16) });
+  }
+
+  function remove(p) {
+    if (p.node.parentNode) p.node.parentNode.removeChild(p.node);
+  }
+
+  /* ---------- الحركة ---------- */
+  function ease(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
+
+  function update(dt) {
+    var i, p;
+    for (i = parts.length - 1; i >= 0; i--) {
+      p = parts[i];
+      p.t += dt / p.dur;
+      if (p.t >= 1) { remove(p); parts.splice(i, 1); continue; }
+      var e = ease(p.t);
+      if (p.kind === 'co2') {
+        var tx = 150, ty = 142;
+        p.x = 316 + (tx - 316) * e;
+        p.y = p.y + (ty - p.y) * (dt / p.dur) * 0.55;
+        p.node.setAttribute('opacity', p.t < 0.15 ? p.t / 0.15 : (1 - Math.max(0, (p.t - 0.75) / 0.25)));
+      } else if (p.kind === 'water') {
+        p.y = 262 - 112 * e;
+        p.x = p.x + Math.sin(p.t * 7) * 0.35;
+        p.node.setAttribute('opacity', p.t < 0.1 ? p.t / 0.1 : (1 - Math.max(0, (p.t - 0.8) / 0.2)));
+      } else {
+        p.y -= (120 * dt / p.dur);
+        p.x += p.drift * dt / p.dur;
+        p.node.setAttribute('opacity', p.t < 0.12 ? p.t / 0.12 : (1 - Math.max(0, (p.t - 0.7) / 0.3)));
+      }
+      p.node.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')');
+    }
+  }
+
+  function spawn(dt) {
+    var perSec = {
+      co2: state.co2 > 0 ? 0.5 + (state.co2 / 100) * 5 : 0,
+      water: state.water > 0 ? 0.5 + (state.water / 100) * 3.6 : 0,
+      o2: rate > 0 ? 0.6 + (rate / 100) * 7 : 0
+    };
+    ['co2', 'water', 'o2'].forEach(function (k) {
+      if (perSec[k] <= 0) { acc[k] = 0; return; }
+      acc[k] += dt;
+      var gap = 1 / perSec[k];
+      while (acc[k] >= gap) {
+        acc[k] -= gap;
+        if (parts.length > 70) break;
+        if (k === 'co2') spawnCO2();
+        else if (k === 'water') spawnWater();
+        else spawnO2();
+      }
+    });
+  }
+
+  function frame(now) {
+    if (!running) return;
+    if (!lastT) lastT = now;
+    var dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    clock += dt;
+
+    spawn(dt);
+    update(dt);
+
+    /* الشمس: دوران الأشعة + نبض حسب شدة الضوء */
+    var rays = svg.querySelector('#sunRays');
+    if (rays) rays.setAttribute('transform', 'rotate(' + ((clock * 12) % 360).toFixed(1) + ')');
+    var sunG = svg.querySelector('#sunGroup');
+    if (sunG) {
+      var pulse = 1 + Math.sin(clock * 2) * 0.03 * (state.light / 100);
+      sunG.setAttribute('transform', 'translate(252,54) scale(' + pulse.toFixed(3) + ')');
+      sunG.setAttribute('opacity', state.light === 0 ? 0.45 : (0.7 + 0.3 * state.light / 100));
+    }
+
+    /* البلاستيدة: حركة أسرع مع الضوء */
+    var chloro = svg.querySelector('#chloro');
+    if (chloro) {
+      var j = state.light > 0 ? Math.sin(clock * (2 + state.light / 20)) * 1.6 : 0;
+      chloro.setAttribute('transform', 'translate(' + (126 + j).toFixed(1) + ',140) rotate(-32)');
+    }
+
+    /* سهم الجلوكوز */
+    var glc = svg.querySelector('#glucoseGroup');
+    if (glc) glc.setAttribute('opacity', rate > 0 ? (0.35 + 0.65 * rate / 100) : 0.15);
+
+    raf = requestAnimationFrame(frame);
+  }
+
+  /* ---------- واجهة ---------- */
+  function init(svgEl) {
+    svg = svgEl;
+    buildRays();
+    buildGrana();
+    parts.forEach(remove);
+    parts = [];
+    acc = { co2: 0, water: 0, o2: 0 };
+    lastT = 0; clock = 0;
+    running = true;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    running = false;
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+  }
+
+  function setInputs(s) {
+    state = { light: s.light, co2: s.co2, water: s.water, temp: s.temp };
+  }
+  function setRate(r) { rate = r; }
+
+  return { init: init, stop: stop, setInputs: setInputs, setRate: setRate };
+})();
+
+</script>
+<script>
+/* البناء الضوئي — منطق الصفحة (نفس محرك الحساب Engine + المشهد PhotoScene) */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var state = { light: 90, co2: 60, water: 80, temp: 30 };
+  var DEFAULTS = { light: 90, co2: 60, water: 80, temp: 30 };
+  var KEYS = ['light', 'co2', 'water', 'temp'];
+
+  /* ---------- تبويبات ---------- */
+  var tabs = document.querySelectorAll('.ps-tabs .chip');
+  Array.prototype.forEach.call(tabs, function (tab) {
+    tab.addEventListener('click', function () {
+      Array.prototype.forEach.call(tabs, function (t) { t.classList.remove('is-on'); });
+      tab.classList.add('is-on');
+      var panels = document.querySelectorAll('.ps-panel');
+      Array.prototype.forEach.call(panels, function (p) { p.classList.remove('is-on'); });
+      $(tab.getAttribute('data-panel')).classList.add('is-on');
+      if (tab.getAttribute('data-panel') === 'ps-panel-sim') PhotoScene.init($('scene'));
+      else PhotoScene.stop();
+    });
+  });
+
+  /* ---------- الحساب والمؤشرات ---------- */
+  function apply() {
+    var res = Engine.calcRate(state);
+    PhotoScene.setInputs(state);
+    PhotoScene.setRate(res.rate);
+
+    $('o2Val').textContent = res.oxygen;
+    $('glcVal').textContent = res.glucose;
+    $('o2Bar').style.width = res.oxygen + '%';
+    $('glcBar').style.width = res.glucose + '%';
+
+    var names = function (list) {
+      return list.map(function (k) { return Engine.NAMES[k]; }).join(' و');
+    };
+    var zeros = KEYS.filter(function (k) { return res.factors[k] === 0; });
+    var atMin = KEYS.filter(function (k) { return res.factors[k] === res.rate; });
+    var tag = $('limitTag');
+
+    if (res.rate === 0) tag.textContent = 'المعدل صفر — ' + names(zeros) + ' على صفر';
+    else if (res.rate >= 100) tag.textContent = 'كل العوامل متوفرة — أقصى معدل';
+    else tag.textContent = 'العامل المحدد: ' + names(atMin);
+
+    var highlight = res.rate === 0 ? zeros : (res.rate >= 100 ? [] : atMin);
+    KEYS.forEach(function (k) {
+      var box = $('ctrl-' + k);
+      if (!box) return;
+      if (highlight.indexOf(k) !== -1) box.classList.add('is-limiting');
+      else box.classList.remove('is-limiting');
+    });
+    return res;
+  }
+
+  function bindSlider(id, out, key) {
+    var input = $(id), output = $(out);
+    input.addEventListener('input', function () {
+      state[key] = Number(input.value);
+      output.textContent = input.value;
+      apply();
+    });
+    output.textContent = input.value;
+  }
+  bindSlider('sLight', 'vLight', 'light');
+  bindSlider('sCo2', 'vCo2', 'co2');
+  bindSlider('sWater', 'vWater', 'water');
+  bindSlider('sTemp', 'vTemp', 'temp');
+
+  $('tempToggle').addEventListener('click', function () {
+    var box = $('ctrl-temp');
+    box.classList.toggle('is-open');
+    this.setAttribute('aria-expanded', box.classList.contains('is-open') ? 'true' : 'false');
+  });
+
+  $('resetBtn').addEventListener('click', function () {
+    state = { light: DEFAULTS.light, co2: DEFAULTS.co2, water: DEFAULTS.water, temp: DEFAULTS.temp };
+    KEYS.forEach(function (k) {
+      var cap = k.charAt(0).toUpperCase() + k.slice(1);
+      $('s' + cap).value = state[k];
+      $('v' + cap).textContent = state[k];
+    });
+    apply();
+  });
+
+  /* ---------- الأسئلة ---------- */
+  var QUESTIONS = [
+    {
+      q: 'إيه اللي بيحدد سرعة البناء الضوئي؟',
+      opts: ['أكبر عامل متوفر', 'أقل عامل متوفر', 'مجموع العوامل'],
+      answer: 1,
+      why: 'السرعة بتقف عند أقل عامل (العامل المحدد Limiting factor)، مش بتتجمع.'
+    },
+    {
+      q: 'لو شدة الضوء = صفر والماء و CO₂ موجودين، يحصل إيه؟',
+      opts: ['البناء الضوئي بيقف خالص', 'بيشتغل بنص السرعة', 'بيشتغل عادي'],
+      answer: 0,
+      why: 'من غير ضوء مفيش فكّ للماء ولا طاقة ATP وNADPH، فالمعدل بيبقى صفر.'
+    },
+    {
+      q: 'فين بيحصل البناء الضوئي جوه الخلية النباتية؟',
+      opts: ['في الميتوكوندريا', 'في النواة', 'في البلاستيدة الخضراء'],
+      answer: 2,
+      why: 'جوه البلاستيدة الخضراء (Chloroplast) اللي فيها الكلوروفيل اللي بيلقط الضوء.'
+    }
+  ];
+  var answered = [];
+
+  function bidi(txt) {
+    return String(txt).replace(/([A-Za-z0-9\u2080-\u2089\u00B2\u00B3]+)([،.:!?])/g, '$1\u200F$2');
+  }
+
+  function renderQuiz() {
+    var box = $('quizBox');
+    box.innerHTML = '';
+    answered = [];
+    QUESTIONS.forEach(function (item, qi) {
+      var wrap = document.createElement('div');
+      wrap.className = 'ps-q';
+      var html = '<div class="ps-q-title"><span>' + (qi + 1) + ')</span>' + bidi(item.q) + '</div>';
+      item.opts.forEach(function (opt, oi) {
+        html += '<button type="button" class="ps-opt" data-q="' + qi + '" data-o="' + oi + '">' + bidi(opt) + '</button>';
+      });
+      html += '<div class="ps-fb" id="fb' + qi + '"></div>';
+      wrap.innerHTML = html;
+      box.appendChild(wrap);
+    });
+
+    Array.prototype.forEach.call(box.querySelectorAll('.ps-opt'), function (btn) {
+      btn.addEventListener('click', function () {
+        var qi = Number(btn.getAttribute('data-q'));
+        var oi = Number(btn.getAttribute('data-o'));
+        if (answered[qi]) return;
+        answered[qi] = true;
+        var item = QUESTIONS[qi];
+        var card = btn.closest('.ps-q');
+        var opts = card.querySelectorAll('.ps-opt');
+        Array.prototype.forEach.call(opts, function (b) { b.disabled = true; });
+        opts[item.answer].classList.add('correct');
+        if (oi !== item.answer) btn.classList.add('wrong');
+        var fb = $('fb' + qi);
+        fb.textContent = (oi === item.answer ? 'صح. ' : 'مش صح. ') + bidi(item.why);
+        fb.classList.add('is-shown');
+        updateScore();
+      });
+    });
+    updateScore();
+  }
+
+  function updateScore() {
+    var score = 0;
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var card = document.querySelectorAll('.ps-q')[i];
+      if (!card) continue;
+      if (card.querySelector('.ps-opt.correct') && !card.querySelector('.ps-opt.wrong')) score++;
+    }
+    $('quizScore').textContent = score + ' / ' + QUESTIONS.length;
+  }
+
+  $('quizReset').addEventListener('click', renderQuiz);
+
+  /* ---------- تشغيل ---------- */
+  renderQuiz();
+  apply();
+  PhotoScene.init($('scene'));
+})();
+
+</script>
+</body>
+</html>
