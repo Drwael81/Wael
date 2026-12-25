@@ -141,6 +141,7 @@ body{background:#fff !important;color:var(--ink);font-family:var(--f);-webkit-ta
 .bar{height:8px;border-radius:99px;background:var(--line);margin:24px 0 12px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px}
 .pct{font-size:13.5px;color:var(--muted);font-weight:600;line-height:1.8}
+.pct .pctnum{font-size:16px;font-weight:800;color:var(--ink)}
 .stats{display:flex;gap:10px;margin-top:20px}
 .stats div{flex:1;border:1px solid var(--line);border-radius:14px;padding:14px 6px;text-align:center}
 .stats b{display:block;font-size:20px;font-weight:800;white-space:nowrap}
@@ -527,7 +528,7 @@ body.focused .to-top{display:none !important}
     h += '<div class="big">' + ar(score) + '<span> من ' + ar(total) + '</span></div>';
     h += '<div class="cap">درجتك في امتحان ' + esc(exam.gov) + '</div>';
     h += '<div class="bar"><i style="width:' + pct + '%"></i></div>';
-    h += '<div class="pct">' + ar(pct) + '٪ — ' + esc(msg) + '</div>';
+    h += '<div class="pct"><b class="pctnum">' + ar(pct) + '٪</b> — ' + esc(msg) + '</div>';
     h += '<div class="stats">' +
       '<div><b>' + ar(mcqOk) + '<i>من</i>' + ar(mcqN) + '</b><span>اختيار من متعدد</span></div>' +
       '<div><b>' + ar(selfOk) + '<i>من</i>' + ar(total - mcqN) + '</b><span>تقييمك لنفسك</span></div>' +
