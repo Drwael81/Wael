@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14232B">
+<title>امتحانات المحافظات · مختبر العلوم الممتع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="style.css">
+<style>
+  :root{
+    --ok:#0E7A63;
+    --ok-bg:#E9F7F1;
+    --bad:#B23B2E;
+    --bad-bg:#FDEDEA;
+    --mine:#B84F14;
+    --mine-bg:#FFF3E6;
+    --line:rgba(20,35,43,.10);
+  }
+  *{box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:
+      repeating-linear-gradient(0deg, var(--paper-line) 0px, var(--paper-line) 1px, transparent 1px, transparent 34px),
+      repeating-linear-gradient(90deg, var(--paper-line) 0px, var(--paper-line) 1px, transparent 1px, transparent 34px),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    min-height:100vh;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:28px 16px 80px;}
+
+  /* ---------- رأس الصفحة ---------- */
+  .page-head{text-align:center; margin:6px 0 22px;}
+  .eyebrow{
+    display:inline-block; font-family:'Cairo',sans-serif; font-weight:700; font-size:13px;
+    color:var(--ink-soft); background:#fff; border:1px solid var(--line);
+    padding:6px 16px; border-radius:999px; margin-bottom:14px;
+  }
+  .page-head h1{
+    font-family:'Cairo',sans-serif; font-weight:900; font-size:clamp(22px,5vw,34px);
+    margin:0 0 10px; line-height:1.35;
+  }
+  .page-head p{color:var(--ink-soft); font-size:14.5px; max-width:620px; margin:0 auto; line-height:1.85;}
+  .stats{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:16px 0 4px;
+  }
+  .stat{
+    font-family:'Cairo',sans-serif; font-weight:800; font-size:12.5px; color:var(--ink);
+    background:#fff; border:1px solid var(--line); border-radius:999px; padding:7px 14px;
+  }
+  .stat b{color:var(--liquid); font-size:13.5px;}
+
+  /* ---------- اختيار المادة ---------- */
+  .subjects{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:18px 0 4px;}
+  .subj{
+    font-family:'Cairo',sans-serif; font-weight:800; font-size:13px; cursor:pointer;
+    background:#fff; color:var(--ink-soft); border:1px solid var(--line);
+    border-radius:999px; padding:9px 16px; min-height:40px;
+  }
+  .subj.on{background:var(--liquid); color:#fff; border-color:var(--liquid);}
+
+  /* ---------- البحث ---------- */
+  .toolbar{margin:18px 0 18px;}
+  .search-box{
+    display:flex; align-items:center; gap:10px; background:#fff;
+    border:1px solid var(--line); border-radius:14px; padding:4px 14px;
+    box-shadow:0 6px 18px rgba(16,32,40,.05);
+  }
+  .search-box span{font-size:16px; opacity:.6;}
+  .search-box input{
+    flex:1; border:none; outline:none; background:transparent;
+    font-family:'Tajawal','Segoe UI',sans-serif; font-size:15px; padding:11px 0; color:var(--ink);
+  }
+  .search-box input::placeholder{color:#93A3AA;}
+
+  /* ---------- كروت الامتحانات ---------- */
+  .exam-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;}
+  .exam-card{
+    background:#fff; border:1px solid var(--line); border-radius:18px;
+    padding:16px 16px 14px; display:flex; flex-direction:column; gap:6px;
+    text-decoration:none; color:var(--ink); border-top:5px solid var(--liquid);
+    box-shadow:0 8px 22px rgba(16,32,40,.06); cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+    font-family:inherit; text-align:right;
+  }
+  .exam-card:hover{transform:translateY(-3px); box-shadow:0 16px 34px rgba(16,32,40,.13);}
+  .exam-card:active{transform:scale(.99);}
+  .exam-no{
+    font-family:'Cairo',sans-serif; font-weight:800; font-size:11.5px; color:var(--liquid);
+    background:color-mix(in srgb, var(--liquid) 10%, white);
+    border-radius:999px; padding:3px 10px; width:fit-content;
+  }
+  .exam-gov{font-family:'Cairo',sans-serif; font-weight:800; font-size:16px; line-height:1.4; direction:ltr; text-align:right;}
+  .exam-sub{font-size:12.5px; color:var(--ink-soft); direction:ltr; text-align:right; line-height:1.5;}
+  .exam-meta{display:flex; align-items:center; gap:8px; margin-top:auto; padding-top:10px;}
+  .exam-q{font-family:'Cairo',sans-serif; font-weight:700; font-size:12px; color:var(--ink-soft);}
+  .exam-go{
+    margin-inline-start:auto; font-family:'Cairo',sans-serif; font-weight:800; font-size:12.5px;
+    color:var(--liquid);
+  }
+  .done-dot{
+    font-family:'Cairo',sans-serif; font-weight:700; font-size:11px; color:var(--ok);
+    background:var(--ok-bg); border-radius:999px; padding:3px 9px;
+  }
+  .empty-state{
+    grid-column:1/-1; text-align:center; color:var(--ink-soft); padding:46px 18px;
+    background:#fff; border-radius:18px; border:1px solid var(--line); font-size:14.5px;
+  }
+
+  /* ---------- شريط الامتحان ---------- */
+  .exam-bar{
+    position:sticky; top:0; z-index:30;
+    display:flex; align-items:center; gap:10px;
+    background:color-mix(in srgb, #fff 92%, transparent);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border:1px solid var(--line); border-radius:16px;
+    padding:8px 10px; margin-bottom:16px;
+    box-shadow:0 8px 22px rgba(16,32,40,.08);
+  }
+  .bar-btn{
+    font-family:'Cairo',sans-serif; font-weight:800; font-size:12.5px; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--ink-soft);
+    border-radius:11px; padding:10px 12px; min-height:42px; white-space:nowrap;
+  }
+  .bar-btn:hover{color:var(--liquid); border-color:var(--liquid);}
+  .bar-title{
+    flex:1; min-width:0; font-family:'Cairo',sans-serif; font-weight:800; font-size:13.5px;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .bar-title small{display:block; font-weight:600; font-size:11px; color:var(--ink-soft); direction:ltr; text-align:right; overflow:hidden; text-overflow:ellipsis;}
+  .bar-grade{
+    font-family:'Cairo',sans-serif; font-weight:800; font-size:13px; cursor:pointer;
+    border:none; border-radius:12px; padding:11px 18px; min-height:44px; color:#fff;
+    background:linear-gradient(135deg,var(--solid),var(--liquid));
+    box-shadow:0 8px 18px rgba(29,111,224,.28);
+  }
+  .bar-grade:active{transform:scale(.97);}
+
+  /* ---------- رأس الامتحان ---------- */
+  .exam-head{
+    background:#fff; border:1px solid var(--line); border-radius:18px;
+    padding:18px 18px 14px; margin-bottom:14px;
+  }
+  .exam-head h2{
+    font-family:'Cairo',sans-serif; font-weight:900; font-size:19px; margin:0 0 4px; line-height:1.4;
+  }
+  .exam-head .sub{direction:ltr; text-align:right; color:var(--ink-soft); font-size:13px; margin:0 0 12px;}
+  .exam-tools{display:flex; flex-wrap:wrap; gap:8px;}
+  .tool-btn{
+    font-family:'Cairo',sans-serif; font-weight:700; font-size:12px; cursor:pointer;
+    background:#F4F7F8; color:var(--ink-soft); border:1px solid var(--line);
+    border-radius:10px; padding:9px 13px; min-height:40px;
+  }
+  .tool-btn:hover{color:var(--liquid); border-color:var(--liquid); background:#fff;}
+  .tool-btn.danger:hover{color:var(--bad); border-color:var(--bad);}
+
+  /* ---------- نتيجة التصحيح ---------- */
+  .result-panel{
+    background:linear-gradient(160deg,#F7FBFF,#EEF7F4);
+    border:1px solid var(--line); border-radius:18px; padding:18px; margin-bottom:16px;
+  }
+  .score-row{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+  .score-big{
+    font-family:'Cairo',sans-serif; font-weight:900; font-size:34px; line-height:1;
+    color:var(--liquid); white-space:nowrap;
+  }
+  .score-big small{font-size:15px; color:var(--ink-soft); font-weight:700;}
+  .score-msg{flex:1; min-width:200px; font-size:14px; line-height:1.7; color:var(--ink);}
+  .bar{height:10px; border-radius:999px; background:#DCE6EA; overflow:hidden; margin:14px 0 10px;}
+  .bar > i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--gas),var(--liquid)); width:0; transition:width .4s ease;}
+  .score-lines{display:flex; flex-wrap:wrap; gap:8px; font-size:12.5px; font-family:'Cairo',sans-serif; font-weight:700;}
+  .score-lines span{background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; color:var(--ink-soft);}
+  .score-lines b{color:var(--ink);}
+  .wrong-list{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+  .wrong-list a{
+    font-family:'Cairo',sans-serif; font-weight:700; font-size:11.5px; text-decoration:none;
+    color:var(--bad); background:var(--bad-bg); border-radius:999px; padding:5px 11px;
+  }
+
+  /* ---------- ورقة الامتحان ---------- */
+  .qgroup{margin-bottom:8px;}
+  .qgroup-head{
+    display:flex; align-items:center; gap:10px; margin:22px 0 10px;
+    font-family:'Cairo',sans-serif; font-weight:800; font-size:15px; color:var(--ink);
+  }
+  .qgroup-head::after{content:''; flex:1; height:1px; background:var(--line);}
+  .sec-head{
+    display:flex; align-items:baseline; gap:8px; margin:14px 0 8px;
+    font-family:'Cairo',sans-serif; font-weight:800; font-size:13.5px; color:var(--ink-soft);
+  }
+  .sec-l{
+    display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px;
+    border-radius:8px; background:#EEF3F5; color:var(--ink); font-size:12px; font-weight:800;
+  }
+  .sec-t{direction:ltr; text-align:right;}
+
+  .q{
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    padding:14px 14px 12px; margin-bottom:10px;
+    border-inline-start:4px solid transparent;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .qintro{
+    font-family:'Cairo',sans-serif; font-weight:800; font-size:14px; color:var(--ink);
+    background:#F1F5F6; border:1px dashed rgba(20,35,43,.14); border-radius:12px;
+    padding:10px 14px; margin:14px 0 8px; direction:ltr; text-align:left;
+  }
+  .q.is-sub{padding-inline-start:20px; background:#FCFDFD;}
+  .q-x.head{font-family:'Cairo',sans-serif; font-weight:800; font-size:15px; color:var(--ink);}
+  /* أزرار الصعود/النزول العائمة: تتنحى لما يبقى تحتها زرار مهم */
+  .to-top.fab-away{opacity:0 !important; visibility:hidden !important; pointer-events:none !important;}
+  .q.mark-ok{border-inline-start-color:var(--ok); background:#FBFEFC;}
+  .q.mark-no{border-inline-start-color:var(--bad); background:#FFFDFC;}
+  .q-top{display:flex; gap:9px; align-items:flex-start;}
+  .q-num{
+    font-family:'Cairo',sans-serif; font-weight:800; font-size:12px; color:var(--liquid);
+    background:color-mix(in srgb, var(--liquid) 9%, white);
+    border-radius:8px; padding:3px 8px; white-space:nowrap; margin-top:2px;
+  }
+  .q-x{
+    flex:1; font-size:15px; line-height:1.85; color:var(--ink);
+    direction:ltr; text-align:left; white-space:pre-wrap; word-break:break-word;
+  }
+  .q-fig{margin:12px 0 4px; text-align:center; padding:0 14px;}
+  .q-fig svg{width:100%; max-width:380px; height:auto; max-height:340px; overflow:visible;}
+  .q-fig .cap{font-family:'Cairo',sans-serif; font-size:11px; color:var(--ink-soft); margin-top:4px;}
+
+  .q-opts{display:flex; flex-direction:column; gap:6px; margin:12px 0 2px;}
+  .opt{
+    display:flex; gap:9px; align-items:flex-start; text-align:left; direction:ltr;
+    font-family:inherit; font-size:14px; line-height:1.6; cursor:pointer;
+    background:#F7FAFB; border:1.5px solid var(--line); border-radius:11px;
+    padding:10px 12px; min-height:44px; color:var(--ink); width:100%;
+  }
+  .opt:hover{border-color:#9FC4F2; background:#fff;}
+  .opt .k{
+    font-family:'Cairo',sans-serif; font-weight:800; font-size:12px; color:var(--ink-soft);
+    border:1px solid var(--line); border-radius:6px; padding:1px 6px; background:#fff; flex-shrink:0;
+  }
+  .opt.sel{border-color:var(--liquid); background:#EFF6FF;}
+  .opt.sel .k{background:var(--liquid); color:#fff; border-color:var(--liquid);}
+  .opt.correct{border-color:var(--ok); background:var(--ok-bg);}
+  .opt.correct .k{background:var(--ok); color:#fff; border-color:var(--ok);}
+  .opt.wrong{border-color:var(--bad); background:var(--bad-bg);}
+  .opt.wrong .k{background:var(--bad); color:#fff; border-color:var(--bad);}
+
+  .q-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .btn-ans{
+    font-family:'Cairo',sans-serif; font-weight:800; font-size:12.5px; cursor:pointer;
+    background:#fff; color:var(--liquid); border:1.5px solid color-mix(in srgb, var(--liquid) 45%, white);
+    border-radius:10px; padding:9px 15px; min-height:42px;
+  }
+  .btn-ans:hover{background:color-mix(in srgb, var(--liquid) 8%, white);}
+  .selfcheck{display:flex; gap:6px;}
+  .sc{
+    font-family:'Cairo',sans-serif; font-weight:700; font-size:12px; cursor:pointer;
+    background:#fff; border:1.5px solid var(--line); border-radius:10px;
+    padding:9px 12px; min-height:42px; color:var(--ink-soft);
+  }
+  .sc.y.on{background:var(--ok-bg); border-color:var(--ok); color:var(--ok);}
+  .sc.n.on{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+
+  .q-ans{
+    margin-top:10px; background:var(--ok-bg); border-inline-start:4px solid var(--ok);
+    border-radius:11px; padding:11px 13px;
+  }
+  .q-ans[hidden]{display:none;}
+  .q-ans .lbl{
+    display:block; font-family:'Cairo',sans-serif; font-weight:800; font-size:11px;
+    color:var(--ok); margin-bottom:5px; letter-spacing:.2px;
+  }
+  .q-ans .txt{
+    font-size:14px; line-height:1.85; color:#123; direction:ltr; text-align:left; white-space:pre-wrap; word-break:break-word;
+  }
+  .q-ans.mine{background:var(--mine-bg); border-inline-start-color:var(--mine);}
+  .q-ans.mine .lbl{color:var(--mine);}
+  .mine-tag{
+    display:inline-block; font-family:'Cairo',sans-serif; font-weight:800; font-size:10.5px;
+    color:#fff; background:var(--mine); border-radius:999px; padding:2px 9px; margin-inline-start:6px;
+  }
+
+  .paper-note{
+    font-size:12px; color:var(--ink-soft); line-height:1.8; margin:18px 0 0;
+    background:#fff; border:1px dashed var(--line); border-radius:12px; padding:12px 14px;
+  }
+  .exam-foot{text-align:center; margin:22px 0 56px;}
+  .to-top{bottom:34px;}
+  .to-top.to-bottom{bottom:94px;}
+  .grade-big{
+    font-family:'Cairo',sans-serif; font-weight:900; font-size:16px; cursor:pointer;
+    color:#fff; border:none; border-radius:16px; padding:15px 40px; min-height:54px;
+    background:linear-gradient(135deg,var(--solid),var(--liquid));
+    box-shadow:0 12px 26px rgba(29,111,224,.3);
+  }
+  .grade-big:active{transform:scale(.98);}
+
+  @media (max-width:560px){
+    .wrap{padding:18px 12px 70px;}
+    .exam-tools{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+    .exam-tools .tool-btn:last-child{grid-column:1 / -1;}
+    .exam-tools .tool-btn{padding:10px 8px; font-size:11.5px;}
+    .exam-grid{grid-template-columns:1fr;}
+    .q{padding:12px 11px 10px; border-radius:14px;}
+    .q-x{font-size:14.5px;}
+    .exam-bar{border-radius:14px; padding:7px 8px; gap:7px;}
+    .bar-grade{padding:10px 14px; font-size:12.5px;}
+    .score-row{display:block;}
+    .score-big{font-size:38px; margin-bottom:8px;}
+    .score-msg{min-width:0;}
+    .exam-head h2{font-size:17px;}
+  }
+</style>
+<script src="site-enhance.js" defer></script>
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+  <a id="top"></a>
+
+  <div class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand" aria-label="الرئيسية">
+        <span class="brand-mark">📄</span>
+        <span class="brand-text">
+          <span class="brand-url">www.</span>2nd Prep. Funny Science lab
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="experiments.html">🧪 التجارب</a>
+        <a href="lessons.html">📚 الدروس</a>
+        <a href="quizzes.html">📝 الاختبارات</a>
+        <a href="exams.html" class="active">📄 امتحانات المحافظات</a>
+        <a href="science-craft.html">🎮 Science Craft</a>
+        <a href="videos.html">🎥 الفيديوهات</a>
+        <a href="study-materials.html">📚 الملازم الدراسية</a>
+        <a href="mystery-lab.html">🕵️ Mystery Lab</a>
+      </nav>
+      <span class="credit">By #Dr_Wael_Aboagiza</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+
+    <!-- ============ الرئيسية: اختيار الامتحان ============ -->
+    <section id="home">
+      <header class="page-head">
+        <span class="eyebrow">📄 امتحانات المحافظات</span>
+        <h1>امتحانات المحافظات · العلوم · تانية إعدادي</h1>
+        <p>
+          امتحانات إدارات تعليمية من محافظات مختلفة، بنفس ترتيب ورقة الامتحان.
+          حل السؤال بنفسك، وبعدين دوس <b>«الإجابة»</b> تشوف الإجابة الصح، وعلّم لنفسك عرفت ولا لأ.
+          وفي الآخر دوس <b>«صحّح»</b> تاخد درجتك.
+        </p>
+        <div class="stats" id="stats"></div>
+        <div class="subjects" id="subjects" hidden></div>
+      </header>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span>🔍</span>
+          <input id="search" type="search" placeholder="دوّر على محافظة أو إدارة تعليمية…" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="exam-grid" id="examGrid"></div>
+    </section>
+
+    <!-- ============ الامتحان ============ -->
+    <section id="exam" hidden>
+      <div class="exam-bar" id="examBar">
+        <button class="bar-btn" id="backBtn" type="button">→ رجوع</button>
+        <div class="bar-title">
+          <span id="barTitle">امتحان</span>
+          <small id="barSub"></small>
+        </div>
+        <button class="bar-grade" id="gradeTop" type="button">صحّح</button>
+      </div>
+
+      <div class="exam-head">
+        <h2 id="examTitle"></h2>
+        <p class="sub" id="examSub"></p>
+        <div class="exam-tools">
+          <button class="tool-btn" id="revealAll" type="button">👁 إظهار كل الإجابات</button>
+          <button class="tool-btn" id="hideAll" type="button">🙈 إخفاء كل الإجابات</button>
+          <button class="tool-btn danger" id="resetBtn" type="button">↺ مسح إجاباتي</button>
+        </div>
+      </div>
+
+      <div class="result-panel" id="resultPanel" hidden></div>
+
+      <div id="paper"></div>
+
+      <p class="paper-note">
+        الإجابات من مفتاح الوزارة. أي إجابة معلَّم عليها <span class="mine-tag">إجابة من عندي</span>
+        يعني مش موجودة في المفتاح وجاوبناها إحنا، فراجعها بنفسك.
+      </p>
+
+      <div class="exam-foot">
+        <button class="grade-big" id="gradeBottom" type="button">صحّح الامتحان</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">www.2ndPrepFunnyScienceLab · By #Dr_Wael_Aboagiza</footer>
+
+<script src="exams/exams-index.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var INDEX = window.EXAMS_INDEX || { subjects: [] };
+  var DATA = {};                 // id -> subject data
+  var state = { subject: null, examNo: null, answers: {}, self: {}, revealed: {} };
+
+  /* ---------- أدوات ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function fmt(n) { return String(n); }
+
+  function itemsOf(exam) {
+    var out = [];
+    (exam.qs || []).forEach(function (qg) {
+      (qg.secs || []).forEach(function (sec) {
+        (sec.items || []).forEach(function (it, i) {
+          out.push({ qg: qg, sec: sec, it: it, id: qg.n + '.' + sec.l + '.' + i });
+        });
+      });
+    });
+    return out;
+  }
+
+  function answeredOf(exam) {
+    if (exam.counts && typeof exam.counts.answered === 'number') return exam.counts.answered;
+    return itemsOf(exam).filter(function (r) { return !r.it.intro; }).length;
+  }
+
+  function storeKey() { return 'examprog:' + state.subject + ':' + state.examNo; }
+  function saveState() {
+    try {
+      localStorage.setItem(storeKey(), JSON.stringify({
+        answers: state.answers, self: state.self, revealed: state.revealed
+      }));
+    } catch (e) { /* التخزين مش متاح — الصفحة تفضل شغالة */ }
+  }
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(storeKey());
+      if (!raw) return;
+      var o = JSON.parse(raw) || {};
+      state.answers = o.answers || {};
+      state.self = o.self || {};
+      state.revealed = o.revealed || {};
+    } catch (e) { /* تجاهل */ }
+  }
+  function progressOf(subjectId, examNo) {
+    try {
+      var raw = localStorage.getItem('examprog:' + subjectId + ':' + examNo);
+      if (!raw) return 0;
+      var o = JSON.parse(raw) || {};
+      return Object.keys(o.answers || {}).length + Object.keys(o.self || {}).length;
+    } catch (e) { return 0; }
+  }
+
+  /* ---------- تحميل المواد ---------- */
+  function loadSubjects(done) {
+    var list = (INDEX.subjects || []).slice();
+    if (!list.length) { done(); return; }
+    var left = list.length;
+    list.forEach(function (s) {
+      var sc = document.createElement('script');
+      sc.src = s.file;
+      sc.onload = sc.onerror = function () {
+        if (window.EXAM_SETS && window.EXAM_SETS[s.id]) DATA[s.id] = window.EXAM_SETS[s.id];
+        if (--left === 0) done();
+      };
+      document.body.appendChild(sc);
+    });
+  }
+
+  /* ---------- الرئيسية ---------- */
+  function renderHome() {
+    var ids = Object.keys(DATA);
+    if (!ids.length) {
+      $('#stats').innerHTML = '';
+      $('#examGrid').innerHTML = '<div class="empty-state">مفيش امتحانات متاحة دلوقتي.</div>';
+      return;
+    }
+    state.subject = state.subject && DATA[state.subject] ? state.subject : ids[0];
+    var subj = DATA[state.subject];
+
+    var totalQ = (subj.counts && subj.counts.itemsAnswered) ||
+      subj.exams.reduce(function (a, e) { return a + answeredOf(e); }, 0);
+
+    $('#stats').innerHTML =
+      '<span class="stat"><b>' + subj.exams.length + '</b> امتحان</span>' +
+      '<span class="stat"><b>' + totalQ + '</b> سؤال</span>' +
+      '<span class="stat"><b>' + (subj.counts && subj.counts.figures || 0) + '</b> شكل</span>';
+
+    var subs = $('#subjects');
+    if (ids.length > 1) {
+      subs.hidden = false;
+      subs.innerHTML = ids.map(function (id) {
+        return '<button type="button" class="subj' + (id === state.subject ? ' on' : '') +
+          '" data-subj="' + esc(id) + '">' + esc(DATA[id].icon || '') + ' ' + esc(DATA[id].titleAr || DATA[id].title) + '</button>';
+      }).join('');
+    } else {
+      subs.hidden = true;
+      subs.innerHTML = '';
+    }
+
+    paintGrid('');
+  }
+
+  function paintGrid(q) {
+    var subj = DATA[state.subject];
+    var term = (q || '').trim().toLowerCase();
+    var html = subj.exams.map(function (ex) {
+      var n = answeredOf(ex);
+      var hay = (ex.gov + ' ' + ex.sub + ' ' + ex.no).toLowerCase();
+      if (term && hay.indexOf(term) === -1) return '';
+      var p = progressOf(state.subject, ex.no);
+      return '<button type="button" class="exam-card" data-exam="' + ex.no + '">' +
+        '<span class="exam-no">امتحان ' + ex.no + '</span>' +
+        '<span class="exam-gov">' + esc(ex.gov) + '</span>' +
+        '<span class="exam-sub">' + esc(ex.sub) + '</span>' +
+        '<span class="exam-meta">' +
+          '<span class="exam-q">' + n + ' سؤال</span>' +
+          (p ? '<span class="done-dot">بدأته</span>' : '') +
+          '<span class="exam-go">ابدأ ←</span>' +
+        '</span>' +
+      '</button>';
+    }).join('');
+    $('#examGrid').innerHTML = html || '<div class="empty-state">مفيش امتحان بالاسم ده. جرّب كلمة تانية.</div>';
+  }
+
+  /* ---------- الامتحان ---------- */
+  function openExam(no) {
+    var subj = DATA[state.subject];
+    var exam = subj.exams.filter(function (e) { return String(e.no) === String(no); })[0];
+    if (!exam) return;
+    state.examNo = exam.no;
+    state.answers = {}; state.self = {}; state.revealed = {};
+    loadState();
+
+    $('#home').hidden = true;
+    $('#exam').hidden = false;
+    $('#resultPanel').hidden = true;
+    $('#resultPanel').innerHTML = '';
+    $('#examTitle').textContent = exam.gov;
+    $('#examSub').textContent = exam.sub;
+    $('#barTitle').textContent = 'امتحان ' + exam.no + ' · ' + exam.gov;
+    $('#barSub').textContent = exam.sub;
+    document.title = 'امتحان ' + exam.no + ' · ' + exam.gov + ' · مختبر العلوم الممتع';
+    if (location.hash !== '#exam-' + exam.no) history.replaceState(null, '', '#exam-' + exam.no);
+
+    var html = '';
+    (exam.qs || []).forEach(function (qg) {
+      html += '<div class="qgroup"><div class="qgroup-head">السؤال ' + esc(qg.n) + '</div>';
+      (qg.secs || []).forEach(function (sec) {
+        if (sec.t || sec.l) {
+          html += '<div class="sec-head"><span class="sec-l">' + esc(sec.l) + '</span>' +
+                  '<span class="sec-t">' + esc(sec.t) + '</span></div>';
+        }
+        (sec.items || []).forEach(function (it, i) {
+          html += itemHTML(qg, sec, it, qg.n + '.' + sec.l + '.' + i);
+        });
+      });
+      html += '</div>';
+    });
+    $('#paper').innerHTML = html;
+    syncPaper();
+    setTimeout(fabGuard, 60);
+    measureHeader();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function itemHTML(qg, sec, it, id) {
+    var subj = DATA[state.subject];
+    var fig = it.fig && subj.figures ? subj.figures[it.fig] : null;
+    var shown = it.opts ? (it.stem || it.x) : it.x;
+
+    /* سطر مقدمة للقسم (مفيش له إجابة) — مش سؤال، مش بيتعدّ ولا بياخد أزرار */
+    if (it.intro) {
+      return '<div class="qintro" id="q-' + esc(id) + '">' + esc(it.x) + '</div>';
+    }
+
+    var cls = 'q' + (it.head ? ' is-head' : '') + (it.sub ? ' is-sub' : '');
+    var h = '<div class="' + cls + '" id="q-' + esc(id) + '" data-id="' + esc(id) + '">' +
+      '<div class="q-top">' + (it.num ? '<span class="q-num">' + esc(it.num) + '</span>' : '') +
+      '<div class="q-x' + (it.head ? ' head' : '') + '">' + esc(shown) + '</div></div>';
+    if (fig) {
+      h += '<div class="q-fig">' + fig.svg + '</div>';
+    }
+    if (it.opts) {
+      h += '<div class="q-opts">' + it.opts.map(function (o) {
+        return '<button type="button" class="opt" data-opt="' + esc(o.k) + '">' +
+          '<span class="k">' + esc(o.k) + '</span><span>' + esc(o.t) + '</span></button>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="q-actions">' +
+      '<button type="button" class="btn-ans">الإجابة</button>' +
+      '<span class="selfcheck" hidden>' +
+        '<button type="button" class="sc y" data-self="y">عرفتها ✓</button>' +
+        '<button type="button" class="sc n" data-self="n">مش عارفها ✗</button>' +
+      '</span></div>';
+    var ansCls = 'q-ans' + (it.mine ? ' mine' : '');
+    h += '<div class="' + ansCls + '"><span class="lbl">الإجابة' +
+      (it.mine ? '<span class="mine-tag">إجابة من عندي — مش من المفتاح</span>' : '') +
+      '</span><div class="txt">' + esc(it.a) + '</div></div>';
+    h += '</div>';
+    return h;
+  }
+
+  /* مزامنة الحالة على الورقة (بعد الرسم أو أي تغيير) */
+  function syncPaper() {
+    var subj = DATA[state.subject];
+    var exam = subj.exams.filter(function (e) { return String(e.no) === String(state.examNo); })[0];
+    if (!exam) return;
+    itemsOf(exam).forEach(function (row) {
+      var el = document.getElementById('q-' + row.id);
+      if (!el) return;
+      var it = row.it;
+      var ans = $('.q-ans', el);
+      if (!ans) return;                    /* سطر مقدمة: مفيش إجابة ولا أزرار */
+      var revealed = !!state.revealed[row.id];
+      ans.hidden = !revealed;
+      $('.btn-ans', el).textContent = revealed ? 'إخفاء الإجابة' : 'الإجابة';
+      $('.btn-ans', el).setAttribute('aria-expanded', revealed ? 'true' : 'false');
+      $('.selfcheck', el).hidden = !revealed;
+
+      var self = state.self[row.id];
+      var by = $('.sc.y', el), bn = $('.sc.n', el);
+      by.classList.toggle('on', self === 'y');
+      bn.classList.toggle('on', self === 'n');
+
+      var picked = state.answers[row.id];
+      el.querySelectorAll('.opt').forEach(function (o) {
+        o.classList.toggle('sel', picked === o.getAttribute('data-opt'));
+      });
+
+      el.classList.toggle('mark-ok', self === 'y');
+      el.classList.toggle('mark-no', self === 'n');
+    });
+    if (typeof fabGuard === 'function') fabGuard();
+  }
+
+  /* ---------- التصحيح ---------- */
+  function grade() {
+    var subj = DATA[state.subject];
+    var exam = subj.exams.filter(function (e) { return String(e.no) === String(state.examNo); })[0];
+    if (!exam) return;
+    var rows = itemsOf(exam).filter(function (r) { return !r.it.intro; });
+    var total = rows.length, mcqN = 0, mcqOk = 0, selfN = 0, selfOk = 0, wrong = [], answered = 0;
+
+    rows.forEach(function (row) {
+      var it = row.it;
+      if (it.opts) {
+        mcqN++;
+        var picked = state.answers[row.id];
+        if (picked) answered++;
+        if (picked === it.ans) mcqOk++;
+        else if (picked) wrong.push(row);
+        // عرض الصح والغلط على الاختيارات
+        var el = document.getElementById('q-' + row.id);
+        if (el) {
+          el.querySelectorAll('.opt').forEach(function (o) {
+            var k = o.getAttribute('data-opt');
+            o.classList.toggle('correct', k === it.ans);
+            o.classList.toggle('wrong', !!picked && k === picked && picked !== it.ans);
+          });
+        }
+      } else {
+        var s = state.self[row.id];
+        if (s) { selfN++; answered++; }
+        if (s === 'y') selfOk++;
+        else if (s === 'n') wrong.push(row);
+      }
+    });
+
+    var score = mcqOk + selfOk;
+    var pct = total ? Math.round(score / total * 100) : 0;
+    var msg;
+    if (!answered) {
+      msg = 'لسه ما جاوبتش ولا علّمت على حاجة. جاوب، وبعدين دوس «صحّح» تاني.';
+    } else if (pct >= 85) {
+      msg = 'ممتاز! مستواك في الامتحان ده عالي جدًا. راجع الأخطاء البسيطة وخلاص.';
+    } else if (pct >= 70) {
+      msg = 'كويس جدًا — باقي شوية تركيز في النقط اللي تحت.';
+    } else if (pct >= 50) {
+      msg = 'مقبول، ومحتاج مراجعة للأسئلة اللي مش عارفها. ابدأ باللي تحت في القائمة.';
+    } else {
+      msg = 'محتاج ترجع للدرس تاني قبل ما تحل الامتحان ده. الأسئلة اللي مش عارفها موجودة تحت.';
+    }
+
+    var panel = $('#resultPanel');
+    panel.hidden = false;
+    panel.innerHTML =
+      '<div class="score-row">' +
+        '<div class="score-big">' + score + '<small> / ' + total + '</small></div>' +
+        '<div class="score-msg"><b>' + pct + '%</b> — ' + esc(msg) + '</div>' +
+      '</div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="score-lines">' +
+        (mcqN ? '<span>اختيار من متعدد: <b>' + mcqOk + '/' + mcqN + '</b></span>' : '') +
+        '<span>تقييمك لنفسك: <b>' + selfOk + '/' + (total - mcqN) + '</b></span>' +
+        '<span>جاوبت: <b>' + answered + '/' + total + '</b></span>' +
+      '</div>' +
+      (wrong.length ? '<div class="wrong-list">' + wrong.map(function (row) {
+        return '<a href="#q-' + esc(row.id) + '" data-jump="q-' + esc(row.id) + '">' +
+          esc(row.it.num) + ' · ' + esc(row.sec.l) + '</a>';
+      }).join('') + '</div>' : '');
+
+    if (location.hash.indexOf('#exam-') !== 0) history.replaceState(null, '', '#exam-' + exam.no);
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    saveState();
+  }
+
+  /* ---------- أحداث ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('button, a') : null;
+    if (!t) return;
+
+    if (t.hasAttribute('data-subj')) { state.subject = t.getAttribute('data-subj'); renderHome(); return; }
+    if (t.hasAttribute('data-exam')) { openExam(t.getAttribute('data-exam')); return; }
+
+    var q = t.closest('.q');
+    if (q) {
+      var id = q.getAttribute('data-id');
+      if (t.classList.contains('btn-ans')) {
+        state.revealed[id] = !state.revealed[id];
+        syncPaper(); saveState(); return;
+      }
+      if (t.classList.contains('opt')) {
+        state.answers[id] = t.getAttribute('data-opt');
+        syncPaper(); saveState(); return;
+      }
+      if (t.hasAttribute('data-self')) {
+        var v = t.getAttribute('data-self');
+        state.self[id] = state.self[id] === v ? '' : v;
+        if (!state.self[id]) delete state.self[id];
+        if (state.self[id] && !state.revealed[id]) state.revealed[id] = true;
+        syncPaper(); saveState(); return;
+      }
+    }
+
+    if (t.id === 'backBtn') { goHome(); return; }
+    if (t.id === 'gradeTop' || t.id === 'gradeBottom') { grade(); return; }
+    if (t.id === 'revealAll') {
+      var exam = DATA[state.subject].exams.filter(function (x) { return String(x.no) === String(state.examNo); })[0];
+      itemsOf(exam).forEach(function (r) { state.revealed[r.id] = true; });
+      syncPaper(); saveState(); return;
+    }
+    if (t.id === 'hideAll') {
+      state.revealed = {}; syncPaper(); saveState(); return;
+    }
+    if (t.id === 'resetBtn') {
+      state.answers = {}; state.self = {}; state.revealed = {};
+      try { localStorage.removeItem(storeKey()); } catch (err) {}
+      syncPaper();
+      $('#resultPanel').hidden = true;
+      document.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('correct', 'wrong'); });
+      return;
+    }
+    if (t.hasAttribute('data-jump')) {
+      e.preventDefault();
+      var target = document.getElementById(t.getAttribute('data-jump'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+  });
+
+  $('#search').addEventListener('input', function (e) { paintGrid(e.target.value); });
+
+  function goHome() {
+    $('#exam').hidden = true;
+    $('#home').hidden = false;
+    document.title = 'امتحانات المحافظات · مختبر العلوم الممتع';
+    history.replaceState(null, '', location.pathname + location.search);
+    renderHome();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  /* شريط الامتحان يقف تحت هيدر الموقع */
+  function measureHeader() {
+    var hdr = document.querySelector('.site-header');
+    var bar = document.getElementById('examBar');
+    if (!hdr || !bar) return;
+    var h = hdr.getBoundingClientRect().height;
+    bar.style.top = Math.max(0, Math.round(h)) + 'px';
+  }
+  window.addEventListener('resize', measureHeader);
+  window.addEventListener('scroll', function () {
+    var hdr = document.querySelector('.site-header');
+    if (hdr && hdr.classList.contains('site-header')) measureHeader();
+  }, { passive: true });
+
+  /* ---------- أزرار الصعود/النزول العائمة ---------- */
+  /* بتختفي أول ما يبقى تحتها زرار أو اختيار، عشان متغطيش أي حاجة مهمة */
+  var FAB_SEL = '.opt, .btn-ans, .sc, .tool-btn, .bar-grade, .grade-big, .exam-card';
+  function fabGuard() {
+    var fabs = document.querySelectorAll('.to-top');
+    for (var i = 0; i < fabs.length; i++) {
+      var f = fabs[i];
+      var r = f.getBoundingClientRect();
+      if (!r.width || r.bottom < 0 || r.top > window.innerHeight) continue;
+      /* بنختبر 5 نقط (النص + الأركان) عشان نمسك أي تلامس ولو جزئي */
+      var pts = [[r.left + r.width / 2, r.top + r.height / 2],
+                 [r.left + 6, r.top + 6], [r.right - 6, r.top + 6],
+                 [r.left + 6, r.bottom - 6], [r.right - 6, r.bottom - 6]];
+      var clash = false;
+      for (var k = 0; k < pts.length && !clash; k++) {
+        var stack = document.elementsFromPoint(pts[k][0], pts[k][1]) || [];
+        for (var j = 0; j < stack.length; j++) {
+          var el = stack[j];
+          if (el === f || (f.contains && f.contains(el))) continue;
+          if (el.closest && el.closest(FAB_SEL)) { clash = true; break; }
+        }
+      }
+      f.classList.toggle('fab-away', clash);
+    }
+  }
+  var fabTick = false;
+  window.addEventListener('scroll', function () {
+    if (fabTick) return;
+    fabTick = true;
+    requestAnimationFrame(function () { fabGuard(); fabTick = false; });
+  }, { passive: true });
+  window.addEventListener('resize', function () { fabGuard(); });
+
+  /* ---------- إقلاع ---------- */
+  loadSubjects(function () {
+    renderHome();
+    var m = /^#exam-(\d+)$/.exec(location.hash || '');
+    if (m) openExam(m[1]);
+    measureHeader();
+    setTimeout(measureHeader, 400);
+  });
+})();
+</script>
+</body>
+</html>

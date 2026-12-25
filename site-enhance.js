@@ -100,3 +100,41 @@
 
   Array.prototype.forEach.call(nodes, function (el) { io.observe(el); });
 })();
+
+/* ---- 5) رابط صفحة "امتحانات المحافظات" في منيو الموقع ---- */
+/* يتضاف تلقائيًا لكل الصفحات اللي فيها .main-nav، ولو الرابط موجود أصلاً مش بيتكرر. */
+(function () {
+  'use strict';
+  try {
+    var nav = document.querySelector('.main-nav');
+    if (!nav) return;
+
+    if (!nav.querySelector('a[href="exams.html"]')) {
+      var link = document.createElement('a');
+      link.href = 'exams.html';
+      link.textContent = '📄 امتحانات المحافظات';
+      var anchor = nav.querySelector('a[href="quizzes.html"]');
+      if (anchor && anchor.parentNode === nav) {
+        nav.insertBefore(link, anchor.nextSibling);
+      } else {
+        nav.appendChild(link);
+      }
+    }
+
+    /* على الموبايل المنيو بيتزحلق أفقيًا: نقرّب اللينك النشط للنص عشان يبان */
+    var active = nav.querySelector('a.active');
+    if (active && nav.scrollWidth > nav.clientWidth + 4) {
+      try { active.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e2) {}
+    }
+
+    /* المنيو بقى أطول: نخلي الصف يلف جوه نفسه بدل ما يطلع برا الشاشة على الديسكتوب */
+    var style = document.createElement('style');
+    style.textContent =
+      '@media (min-width:1117px){' +
+        '.site-header-inner{height:auto; min-height:56px; padding:7px 0 9px; flex-wrap:wrap; row-gap:2px;}' +
+        '.credit{order:2;}' +
+        '.main-nav{order:3; width:100%; justify-content:center; flex-wrap:wrap; row-gap:2px;}' +
+      '}';
+    document.head.appendChild(style);
+  } catch (e) { /* لو حصل أي خطأ الموقع يفضل شغال عادي */ }
+})();
