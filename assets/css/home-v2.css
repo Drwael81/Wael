@@ -160,31 +160,33 @@ body.home .hero-stat-label{font-size:11.5px;color:var(--muted);font-weight:600}
   body.home .hero-stats{grid-template-columns:repeat(4,1fr)}
 }
 
-/* ---------------- كروت الأقسام ---------------- */
+/* ---------------- كروت الأقسام: ألوان الأقسام الأصلية رجعت زي ما كانت ---------------- */
 body.home .paths-section{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
-  gap:12px;margin:26px 0 0;padding:0;border:0;background:none;
+  gap:14px;margin:26px 0 0;padding:0;border:0;background:none;
 }
 body.home .path-card{
-  display:flex;flex-direction:column;gap:2px;
-  background:#fff !important;
-  border:1px solid var(--line) !important;
-  border-radius:18px !important;
-  box-shadow:none !important;
-  padding:16px 16px 14px;text-decoration:none;
-  transition:border-color .15s ease;
+  display:flex;flex-direction:column;align-items:flex-start;
+  color:#fff;border:0 !important;
+  border-radius:20px !important;
+  box-shadow:0 10px 24px rgba(30,42,51,.14) !important;
+  padding:18px 18px 16px;text-decoration:none;
+  transition:transform .16s ease, box-shadow .16s ease;
 }
-body.home .path-card:hover{transform:none;box-shadow:none !important;border-color:var(--blue-line) !important}
-body.home .path-card:active{background:#FAFBFF !important}
-body.home .path-card .path-icon{font-size:22px;margin-bottom:4px;line-height:1}
-body.home .path-card .path-title{font-size:16.5px;font-weight:800;color:var(--ink);margin:0}
+body.home .path-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(30,42,51,.2) !important}
+body.home .path-card:active{transform:translateY(-1px)}
+body.home .path-card .path-icon{font-size:24px;margin-bottom:6px;line-height:1}
+body.home .path-card .path-title{font-size:16.5px;font-weight:800;color:#fff;margin:0}
 body.home .path-card .path-count{
-  align-self:flex-start;font-size:11.5px;font-weight:700;color:var(--blue);
-  background:var(--blue-soft);border:1px solid var(--blue-line);
-  border-radius:999px;padding:3px 10px;margin:6px 0 8px;
+  align-self:flex-start;font-size:11.5px;font-weight:700;color:#fff;
+  background:rgba(255,255,255,.22);border:0;
+  border-radius:999px;padding:3px 10px;margin:7px 0 9px;
 }
-body.home .path-card .path-desc{font-size:12.5px;line-height:1.7;color:var(--muted);font-weight:500}
-body.home .path-card .path-cta{margin-top:auto;padding-top:12px;font-size:12.5px;font-weight:700;color:var(--blue)}
+body.home .path-card .path-desc{font-size:12.5px;line-height:1.7;color:#fff;opacity:.95;font-weight:500;margin-bottom:14px}
+body.home .path-card .path-cta{margin-top:auto;padding-top:4px;font-size:12.5px;font-weight:800;color:#fff}
+
+/* كارت امتحانات المحافظات (الكارت الجديد) — أزرق هوية صفحة الامتحانات */
+body.home .path-exams{background:linear-gradient(135deg, var(--liquid), #0B63F6)}
 
 /* ---------------- الأقسام الديناميكية ---------------- */
 body.home .featured-section,
@@ -208,7 +210,7 @@ body.home .latest-videos-grid{
 body.home .cat-card{
   background:#fff !important;border:1px solid var(--line) !important;border-radius:18px !important;
   padding:16px;box-shadow:none !important;color:var(--ink);
-  border-top-width:1px !important;border-bottom-width:1px !important;
+  border-bottom:5px solid var(--accent, var(--line)) !important;
 }
 body.home .cat-card:hover{transform:none;box-shadow:none !important;border-color:var(--blue-line) !important}
 body.home .cat-card .cat-icon{font-size:24px;margin-bottom:6px}
