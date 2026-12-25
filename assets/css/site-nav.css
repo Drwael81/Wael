@@ -1,0 +1,59 @@
+/* ============================================================
+   site-nav.css — قائمة الموبايل الموحّدة لكل صفحات الموقع
+   على الشاشات ≤1080px اللينكات بتتحول لزرار ☰ بيفتح بانل بعمودين.
+   محمّلة قبل </head> مباشرة عشان تكسب أي ستايل قديم للناف بار.
+   ============================================================ */
+
+.nav-toggle{
+  display:none;align-items:center;justify-content:center;
+  width:42px;height:42px;padding:0;
+  border:1px solid #E9EAEE;border-radius:12px;
+  background:#fff;color:#0E1116;cursor:pointer;
+  order:2;flex-shrink:0;
+}
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after{
+  content:"";display:block;width:18px;height:2px;border-radius:2px;
+  background:currentColor;position:relative;
+}
+.nav-toggle span::before{position:absolute;top:-6px}
+.nav-toggle span::after{position:absolute;top:6px}
+
+body.nav-open .nav-toggle{background:#F1F5FE;border-color:#DCE8FE;color:#0B63F6}
+body.nav-open .nav-toggle span{background:transparent}
+body.nav-open .nav-toggle span::before{top:0;transform:rotate(45deg)}
+body.nav-open .nav-toggle span::after{top:0;transform:rotate(-45deg)}
+
+@media (max-width:1116px){
+  .site-header-inner{
+    height:auto !important;padding:10px 0;flex-wrap:wrap;
+    justify-content:space-between !important;gap:10px;
+  }
+  .site-header .brand{
+    width:auto !important;flex:0 1 auto !important;min-width:0;
+    max-width:calc(100% - 54px);
+    justify-content:flex-start !important;font-size:14px;
+  }
+  .site-header .brand-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .site-header .credit{display:none}
+  .nav-toggle{display:inline-flex}
+
+  .main-nav{
+    display:none !important;order:3;width:100%;margin:0 !important;
+    flex-wrap:wrap;gap:6px;padding:4px 0 6px;
+    justify-content:flex-start;overflow:visible !important;
+  }
+  body.nav-open .main-nav{display:flex !important}
+
+  .main-nav a{
+    flex:1 1 calc(50% - 6px);text-align:center;
+    padding:10px 8px;font-size:13px;font-weight:700;
+    color:#6B7280;background:#FAFBFC;
+    border:1px solid #E9EAEE;border-radius:12px;
+    white-space:normal;
+  }
+  .main-nav a:hover{transform:none}
+  .main-nav a.active{background:#F1F5FE;border-color:#DCE8FE;color:#0B63F6}
+  .main-nav a.active::after{display:none !important}
+}

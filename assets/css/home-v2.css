@@ -44,42 +44,6 @@ body.home .main-nav a:hover{background:var(--blue-soft);color:var(--blue);transf
 body.home .main-nav a.active{background:var(--blue-soft);color:var(--blue);font-weight:800}
 body.home .main-nav a.active::after{background:var(--blue);width:14px;height:3px;bottom:1px}
 
-/* زرار القائمة على الموبايل */
-body.home .nav-toggle{
-  display:none;align-items:center;justify-content:center;
-  width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:12px;
-  background:#fff;color:var(--ink);cursor:pointer;order:2;flex-shrink:0;
-}
-body.home .nav-toggle span,
-body.home .nav-toggle span::before,
-body.home .nav-toggle span::after{
-  content:"";display:block;width:18px;height:2px;border-radius:2px;background:currentColor;position:relative;
-}
-body.home .nav-toggle span::before{position:absolute;top:-6px}
-body.home .nav-toggle span::after{position:absolute;top:6px}
-body.home.nav-open .nav-toggle{background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue)}
-body.home.nav-open .nav-toggle span{background:transparent}
-body.home.nav-open .nav-toggle span::before{top:0;transform:rotate(45deg)}
-body.home.nav-open .nav-toggle span::after{top:0;transform:rotate(-45deg)}
-
-@media (max-width:1080px){
-  body.home .site-header-inner{height:auto;padding:10px 0;flex-wrap:wrap;justify-content:space-between;gap:10px}
-  body.home .brand{width:auto;justify-content:flex-start;font-size:14px}
-  body.home .credit{display:none}
-  body.home .nav-toggle{display:inline-flex}
-  body.home .main-nav{
-    display:none;order:3;width:100%;flex-wrap:wrap;gap:6px;
-    padding:4px 0 6px;justify-content:flex-start;overflow:visible;
-  }
-  body.home.nav-open .main-nav{display:flex}
-  body.home .main-nav a{
-    flex:1 1 calc(50% - 6px);text-align:center;padding:10px 8px;font-size:13px;
-    background:#FAFBFC;border:1px solid var(--line);border-radius:12px;
-  }
-  body.home .main-nav a.active{background:var(--blue-soft);border-color:var(--blue-line)}
-  body.home .main-nav a.active::after{display:none}
-}
-
 /* ---------------- الهيرو ---------------- */
 body.home .hero-section{
   display:grid;grid-template-columns:1fr;gap:0;

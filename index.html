@@ -34,6 +34,8 @@
 <!-- تحسينات واجهة عامة: شريط تقدم + زر عودة لأعلى + أنيميشن ظهور -->
 <script src="site-enhance.js?v=2" defer></script>
   <link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="assets/css/site-nav.css">
+<script src="assets/js/site-nav.js" defer></script>
 </head>
 <body class="home">
 
@@ -424,19 +426,6 @@
   })();
 </script>
   <script src="offline-init.js" defer></script>
-<script>
-  (function(){
-    var t = document.getElementById('navToggle'), n = document.getElementById('mainNav');
-    if (!t || !n) return;
-    function set(open){
-      document.body.classList.toggle('nav-open', open);
-      t.setAttribute('aria-expanded', open ? 'true' : 'false');
-      t.setAttribute('aria-label', open ? 'اقفل القائمة' : 'القائمة');
-    }
-    t.addEventListener('click', function(){ set(!document.body.classList.contains('nav-open')); });
-    n.addEventListener('click', function(e){ if (e.target.closest('a')) set(false); });
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
-  })();
-</script>
+
 </body>
 </html>
