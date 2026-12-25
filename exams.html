@@ -148,6 +148,11 @@ body{background:#fff !important;color:var(--ink);font-family:var(--f);-webkit-ta
 .stats span{font-size:11.5px;color:var(--muted)}
 .wrongchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .wrongchips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 14px;font-family:var(--f);font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer}
+.wgroup{margin-top:20px}
+.wgroup .wlabel{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.wgroup .wlabel b{color:var(--ink);font-weight:800}
+.wgroup .wrongchips{margin-top:0}
+.wrongchips.self button{border-color:#E7D9B4;background:#FFFDF5}
 .resbtns{margin-top:26px}
 .resbtns .btn{margin-bottom:10px}
 .resbtns .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
@@ -492,7 +497,7 @@ body.focused .to-top{display:none !important}
   function grade() {
     var exam = curExam(); if (!exam) return;
     var rows = rowsOf(exam), total = rows.length;
-    var mcqN = 0, mcqOk = 0, selfN = 0, selfOk = 0, answered = 0, wrong = [];
+    var mcqN = 0, mcqOk = 0, selfN = 0, selfOk = 0, answered = 0, wrongMcq = [], wrongSelf = [];
     rows.forEach(function (r) {
       var it = r.row.it, id = r.row.id;
       if (it.opts) {
@@ -500,12 +505,12 @@ body.focused .to-top{display:none !important}
         var p = S.answers[id];
         if (p) answered++;
         if (p === it.ans) mcqOk++;
-        else if (p) wrong.push(r);
+        else if (p) wrongMcq.push(r);
       } else {
         var s = S.self[id];
         if (s) { selfN++; answered++; }
         if (s === 'y') selfOk++;
-        else if (s === 'n') wrong.push(r);
+        else if (s === 'n') wrongSelf.push(r);
       }
       if (!S.answers[id] && !S.self[id] && S.revealed[id]) answered++;
     });
@@ -527,11 +532,17 @@ body.focused .to-top{display:none !important}
       '<div><b>' + ar(mcqOk) + '<i>من</i>' + ar(mcqN) + '</b><span>اختيار من متعدد</span></div>' +
       '<div><b>' + ar(selfOk) + '<i>من</i>' + ar(total - mcqN) + '</b><span>تقييمك لنفسك</span></div>' +
       '<div><b>' + ar(answered) + '<i>من</i>' + ar(total) + '</b><span>جاوبت</span></div></div>';
-    if (wrong.length) {
-      h += '<div class="wrongchips">' + wrong.map(function (r) {
+    function chips(list, cls) {
+      return '<div class="wrongchips ' + cls + '">' + list.map(function (r) {
         return '<button type="button" data-jump="' + r.i + '">' +
           (r.row.it.num ? esc(r.row.it.num) + ' · ' : '') + esc(r.row.sec.l) + '</button>';
       }).join('') + '</div>';
+    }
+    if (wrongMcq.length) {
+      h += '<div class="wgroup"><div class="wlabel">غلط في الاختيار من متعدد <b>' + ar(wrongMcq.length) + '</b></div>' + chips(wrongMcq, 'mcq') + '</div>';
+    }
+    if (wrongSelf.length) {
+      h += '<div class="wgroup"><div class="wlabel">علّمت إنك مش عارفها <b>' + ar(wrongSelf.length) + '</b></div>' + chips(wrongSelf, 'self') + '</div>';
     }
     h += '<div class="resbtns">' +
       '<button class="btn primary" id="reviewBtn" type="button">راجع الأسئلة</button>' +

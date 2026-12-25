@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="assets/css/experiments.css">
 <!-- Design System (Phase 1) — بيغيّر قيم متغيرات الألوان القديمة فقط، صفر تأثير على بنية التجارب -->
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/css/home-v2.css">
 <!-- Experiments Metadata (Phase 2 data layer) — id/category/order فقط، مش محتوى -->
 <script src="experiments-data.js"></script>
 <!-- Lessons + Quizzes data layers — لعدّادات الرئيسية الديناميكية -->
@@ -34,7 +35,7 @@
 <script src="site-enhance.js?v=2" defer></script>
   <link rel="icon" href="icon-192.png">
 </head>
-<body>
+<body class="home">
 
   <div class="site-header">
     <div class="site-header-inner">
@@ -44,16 +45,18 @@
           <span class="brand-url">www.</span>2nd Prep. Funny Science lab
         </span>
       </a>
-      <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
         <a href="#top" class="active">🏠 الرئيسية</a>
         <a href="experiments.html">🧪 التجارب</a>
         <a href="lessons.html">📚 الدروس</a>
         <a href="quizzes.html">📝 الاختبارات</a>
+        <a href="exams.html">📄 امتحانات المحافظات</a>
         <a href="science-craft.html">🎮 Science Craft</a>
         <a href="videos.html">🎥 الفيديوهات</a>
         <a href="study-materials.html">📚 الملازم الدراسية</a>
         <a href="mystery-lab.html">🕵️ Mystery Lab</a>
       </nav>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mainNav"><span></span></button>
       <span class="credit">By #Dr_Wael_Aboagiza</span>
     </div>
   </div>
@@ -161,6 +164,13 @@
         <div class="path-count">أسئلة بتصحيح فوري</div>
         <div class="path-desc">اختبر فهمك بأسئلة تفاعلية، وشوف نتيجتك ودرجتك في الآخر على طول.</div>
         <div class="path-cta">ابدأ اختبار ←</div>
+      </a>
+      <a href="exams.html" class="path-card path-exams">
+        <div class="path-icon">📄</div>
+        <div class="path-title">امتحانات المحافظات</div>
+        <div class="path-count">٢٣ امتحان · ٥٠٩ سؤال</div>
+        <div class="path-desc">امتحانات المحافظات بإجاباتها النموذجية — تحل السؤال، تفتح الإجابة، وتشوف درجتك على طول.</div>
+        <div class="path-cta">ادخل للامتحانات ←</div>
       </a>
       <a href="science-craft.html" class="path-card path-games">
         <div class="path-icon">🎮</div>
@@ -309,6 +319,7 @@
         <a href="experiments.html">التجارب</a>
         <a href="lessons.html">الدروس</a>
         <a href="quizzes.html">الاختبارات</a>
+        <a href="exams.html">امتحانات المحافظات</a>
         <a href="science-craft.html">Science Craft</a>
         <a href="https://whatsapp.com/channel/0029VbBAp9MFMqrg4r1h8x06" target="_blank" rel="noopener">واتساب</a>
         <a href="https://t.me/secondprepfunnyscience" target="_blank" rel="noopener">تليجرام</a>
@@ -413,5 +424,19 @@
   })();
 </script>
   <script src="offline-init.js" defer></script>
+<script>
+  (function(){
+    var t = document.getElementById('navToggle'), n = document.getElementById('mainNav');
+    if (!t || !n) return;
+    function set(open){
+      document.body.classList.toggle('nav-open', open);
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      t.setAttribute('aria-label', open ? 'اقفل القائمة' : 'القائمة');
+    }
+    t.addEventListener('click', function(){ set(!document.body.classList.contains('nav-open')); });
+    n.addEventListener('click', function(e){ if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+  })();
+</script>
 </body>
 </html>
