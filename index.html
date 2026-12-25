@@ -67,6 +67,61 @@
 
   <main class="wrap">
 
+    <!-- ============ شريط تحميل تطبيق أندرويد ============ -->
+    <section class="app-bar" id="appBar" aria-label="تطبيق الموقع على أندرويد">
+      <div class="app-bar-main">
+        <span class="app-bar-icon" aria-hidden="true">📱</span>
+        <div class="app-bar-text">
+          <p class="app-bar-title">تطبيق الموقع على أندرويد</p>
+          <p class="app-bar-sub">الإصدار ١٫١ · ٦١ كيلوبايت · أندرويد ٧ وأحدث — يفتح الموقع الحالي دائمًا، ويعمل بدون إنترنت بعد أول تشغيل.</p>
+        </div>
+        <div class="app-bar-actions">
+          <a class="app-bar-dl" href="https://gofile.io/d/2wgsbwOH" target="_blank" rel="noopener">حمّل التطبيق</a>
+          <button class="app-bar-how" id="appBarHow" type="button" aria-expanded="false" aria-controls="appBarSteps">إزاي تثبّته</button>
+        </div>
+        <button class="app-bar-x" id="appBarClose" type="button" aria-label="إخفاء شريط التطبيق"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="app-bar-steps" id="appBarSteps" hidden>
+        <ol>
+          <li>افتح الرابط ثم اضغط <b>Download</b>.</li>
+          <li>افتح الملف <b dir="ltr">FunnyScienceLab-1.1.apk</b>.</li>
+          <li>إن ظهر تحذير «مصدر غير معروف»، فاسمح بالتثبيت.</li>
+          <li>افتح التطبيق مرة واحدة والإنترنت متصل.</li>
+        </ol>
+      </div>
+    </section>
+    <script>
+      (function () {
+        var KEY = 'wael-app-bar-dismissed';
+        var bar = document.getElementById('appBar');
+        if (!bar) return;
+        try {
+          if (localStorage.getItem(KEY) === '1' && bar.parentNode) {
+            bar.parentNode.removeChild(bar);
+            return;
+          }
+        } catch (e) {}
+        var how = document.getElementById('appBarHow');
+        var steps = document.getElementById('appBarSteps');
+        var close = document.getElementById('appBarClose');
+        if (how && steps) {
+          how.addEventListener('click', function () {
+            var opening = steps.hasAttribute('hidden');
+            if (opening) { steps.removeAttribute('hidden'); }
+            else { steps.setAttribute('hidden', ''); }
+            how.setAttribute('aria-expanded', opening ? 'true' : 'false');
+            how.textContent = opening ? 'إخفاء الخطوات' : 'إزاي تثبّته';
+          });
+        }
+        if (close) {
+          close.addEventListener('click', function () {
+            if (bar.parentNode) bar.parentNode.removeChild(bar);
+            try { localStorage.setItem(KEY, '1'); } catch (e) {}
+          });
+        }
+      })();
+    </script>
+
     <!-- ============ hero ============ -->
     <section class="hero-section">
       <div class="hero-text">

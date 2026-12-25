@@ -250,3 +250,65 @@ body.home .cat-grid{
   gap:16px;justify-content:stretch;
 }
 body.home .cat-grid .cat-card{flex:none;min-width:0;width:auto}
+
+/* ---------------- شريط تحميل تطبيق أندرويد ---------------- */
+body.home .app-bar{
+  margin:16px 0 0;padding:12px 14px;border-radius:16px;color:#fff;
+  background:linear-gradient(135deg,#0B63F6,#1D6FE0);
+  box-shadow:0 10px 24px rgba(11,99,246,.18);
+}
+body.home .app-bar-main{
+  display:grid;grid-template-columns:auto 1fr auto;
+  grid-template-areas:"icon text x" "actions actions actions";
+  align-items:start;gap:8px 10px;
+}
+body.home .app-bar-icon{grid-area:icon;font-size:22px;line-height:1.25}
+body.home .app-bar-text{grid-area:text;min-width:0}
+body.home .app-bar-title{margin:0;font-size:14.5px;font-weight:800;line-height:1.4}
+body.home .app-bar-sub{
+  margin:3px 0 0;font-size:11.5px;line-height:1.65;
+  color:rgba(255,255,255,.92);font-weight:500;
+}
+body.home .app-bar-actions{grid-area:actions;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+body.home .app-bar-dl{
+  background:#fff;color:var(--blue);border-radius:10px;padding:9px 16px;
+  font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;
+  box-shadow:0 4px 10px rgba(3,32,84,.18);transition:transform .14s ease,box-shadow .14s ease;
+}
+body.home .app-bar-dl:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(3,32,84,.24)}
+body.home .app-bar-dl:active{transform:translateY(0) scale(.98)}
+body.home .app-bar-how{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);color:#fff;
+  border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:background .14s ease;
+}
+body.home .app-bar-how:hover{background:rgba(255,255,255,.26)}
+body.home .app-bar-x{
+  grid-area:x;width:26px;height:26px;padding:0;border:0;border-radius:8px;
+  background:rgba(255,255,255,.16);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:inherit;cursor:pointer;justify-self:end;align-self:start;
+}
+body.home .app-bar-x:hover{background:rgba(255,255,255,.3)}
+body.home .app-bar-steps{
+  margin:10px 0 0;padding:10px 12px;border-radius:12px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+}
+body.home .app-bar-steps[hidden]{display:none}
+body.home .app-bar-steps ol{
+  margin:0;padding-inline-start:20px;display:grid;gap:5px;
+  font-size:12.5px;line-height:1.7;color:#fff;
+}
+body.home .app-bar-steps b{font-weight:800}
+/* الهيدر الثابت على الديسكتوب بيخرج منه صف القائمة ٣٥px لتحت، فبنسبق الشريط قدّه */
+@media (min-width:1117px){
+  body.home .app-bar{margin-top:46px}
+}
+@media (min-width:761px){
+  body.home .app-bar-main{
+    grid-template-columns:auto 1fr auto auto;
+    grid-template-areas:"icon text actions x";align-items:center;gap:12px;
+  }
+  body.home .app-bar-title{font-size:15px}
+  body.home .app-bar-sub{font-size:12px}
+}
