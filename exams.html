@@ -100,6 +100,19 @@
   }
   .search-box input::placeholder{color:#93A3AA;}
 
+  /* زرار تحميل نسخة الـPDF */
+  .pdf-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 18px;}
+  .pdf-btn{
+    display:inline-flex; align-items:center; gap:9px;
+    font-family:'Cairo',sans-serif; font-weight:800; font-size:13.5px; text-decoration:none;
+    color:#fff; border-radius:14px; padding:12px 22px; min-height:46px;
+    background:linear-gradient(135deg, var(--solid), var(--liquid));
+    box-shadow:0 10px 22px rgba(29,111,224,.25);
+  }
+  .pdf-btn:hover{filter:brightness(1.05);}
+  .pdf-btn:active{transform:scale(.98);}
+  .pdf-hint{font-size:12.5px; color:var(--ink-soft);}
+
   /* ---------- كروت الامتحانات ---------- */
   .exam-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;}
   .exam-card{
@@ -388,6 +401,11 @@
           <span>🔍</span>
           <input id="search" type="search" placeholder="دوّر على محافظة أو إدارة تعليمية…" autocomplete="off">
         </label>
+      </div>
+
+      <div class="pdf-row">
+        <a class="pdf-btn" href="exams/exams-final-all23.pdf" download>⬇ تحميل نسخة PDF — ٢٣ امتحان (٤٧ صفحة)</a>
+        <span class="pdf-hint">نفس الامتحانات مطبوعة، لو حابب تحل على الورق.</span>
       </div>
 
       <div class="exam-grid" id="examGrid"></div>

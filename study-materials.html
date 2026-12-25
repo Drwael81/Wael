@@ -70,6 +70,50 @@
     padding:7px 18px; border-radius:999px;
   }
 
+  /* ---------- كارت ملف ملزمة ---------- */
+  .section-title{
+    font-family:'Cairo', sans-serif; font-weight:800; font-size:15px;
+    color:var(--ink); margin:0 0 16px;
+  }
+  .mat-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr));
+    gap:20px; margin:0 0 34px;
+  }
+  .mat-card{
+    background:var(--card-bg); border:1px solid rgba(30,42,51,0.08);
+    border-top:6px solid var(--liquid); border-radius:20px;
+    box-shadow:var(--shadow); padding:22px 20px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .mat-icon{ font-size:34px; line-height:1; }
+  .mat-title{
+    font-family:'Cairo', sans-serif; font-weight:800; font-size:17px;
+    line-height:1.55; color:var(--ink);
+  }
+  .mat-desc{ font-size:13.5px; line-height:1.85; color:var(--ink-soft); }
+  .mat-meta{ display:flex; flex-wrap:wrap; gap:8px; }
+  .mat-chip{
+    font-family:'Cairo', sans-serif; font-weight:700; font-size:11.5px; color:var(--liquid);
+    background:color-mix(in srgb, var(--liquid) 10%, #fff);
+    border-radius:999px; padding:4px 12px;
+  }
+  .mat-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; padding-top:10px; }
+  .mat-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Cairo', sans-serif; font-weight:800; font-size:13.5px;
+    text-decoration:none; border-radius:14px; padding:12px 20px; min-height:46px;
+    transition:transform .15s ease;
+  }
+  .mat-btn:hover{ transform:translateY(-1px); }
+  .mat-btn.primary{
+    color:#fff; background:linear-gradient(135deg, var(--solid), var(--liquid));
+    box-shadow:0 10px 22px rgba(36,86,122,0.28);
+  }
+  .mat-btn.ghost{
+    color:var(--liquid); background:#fff;
+    border:1.5px solid color-mix(in srgb, var(--liquid) 35%, #fff);
+  }
+
   footer.site-footer{
     text-align:center; padding:26px 20px 40px; color:var(--ink-soft); font-size:13px;
   }
@@ -111,6 +155,24 @@
       <h1>📚 Study Materials</h1>
       <p>ملازم الكتب وملفات PDF الخاصة بالمذاكرة والمراجعة — كل حاجة في مكان واحد.</p>
     </header>
+
+    <h2 class="section-title">📄 متاح الآن</h2>
+    <div class="mat-grid">
+      <article class="mat-card">
+        <div class="mat-icon">📄</div>
+        <div class="mat-title">امتحانات المحافظات — علوم تانية إعدادي (٢٣ امتحان + الإجابات)</div>
+        <div class="mat-desc">٢٣ امتحان من إدارات تعليمية مختلفة، كل امتحان في صفحة لوحده، والإجابة النموذجية مكتوبة تحت كل سؤال.</div>
+        <div class="mat-meta">
+          <span class="mat-chip">٤٧ صفحة</span>
+          <span class="mat-chip">٢٣ امتحان</span>
+          <span class="mat-chip">PDF</span>
+        </div>
+        <div class="mat-actions">
+          <a class="mat-btn primary" href="exams/exams-final-all23.pdf" download>⬇ تحميل الـPDF</a>
+          <a class="mat-btn ghost" href="exams.html">حل أونلاين ←</a>
+        </div>
+      </article>
+    </div>
 
     <div class="empty-state">
       <div class="es-icon">📚</div>
