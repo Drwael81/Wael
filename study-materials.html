@@ -90,6 +90,7 @@
     font-family:'Cairo', sans-serif; font-weight:800; font-size:17px;
     line-height:1.55; color:var(--ink);
   }
+  .mat-body{ display:flex; flex-direction:column; gap:10px; }
   .mat-desc{ font-size:13.5px; line-height:1.85; color:var(--ink-soft); }
   .mat-meta{ display:flex; flex-wrap:wrap; gap:8px; }
   .mat-chip{
@@ -112,6 +113,19 @@
   .mat-btn.ghost{
     color:var(--liquid); background:#fff;
     border:1.5px solid color-mix(in srgb, var(--liquid) 35%, #fff);
+  }
+
+  /* على الشاشات الكبيرة: الكارت ياخد عرض الصفحة بشكل أفقي مش عمود فاضي */
+  @media (min-width: 900px){
+    .mat-grid{ grid-template-columns:1fr; gap:18px; }
+    .mat-card{
+      display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+      align-items:center; gap:24px; padding:26px 30px;
+    }
+    .mat-icon{ font-size:46px; }
+    .mat-body{ display:flex; flex-direction:column; gap:8px; }
+    .mat-actions{ margin:0; padding:0; flex-direction:column; align-items:stretch; }
+    .mat-btn{ justify-content:center; white-space:nowrap; }
   }
 
   footer.site-footer{
@@ -160,12 +174,14 @@
     <div class="mat-grid">
       <article class="mat-card">
         <div class="mat-icon">📄</div>
-        <div class="mat-title">امتحانات المحافظات — علوم تانية إعدادي (٢٣ امتحان + الإجابات)</div>
-        <div class="mat-desc">٢٣ امتحان من إدارات تعليمية مختلفة، كل امتحان في صفحة لوحده، والإجابة النموذجية مكتوبة تحت كل سؤال.</div>
-        <div class="mat-meta">
-          <span class="mat-chip">٤٧ صفحة</span>
-          <span class="mat-chip">٢٣ امتحان</span>
-          <span class="mat-chip">PDF</span>
+        <div class="mat-body">
+          <div class="mat-title">امتحانات المحافظات — علوم تانية إعدادي (٢٣ امتحان + الإجابات)</div>
+          <div class="mat-desc">٢٣ امتحان من إدارات تعليمية مختلفة، كل امتحان في صفحة لوحده، والإجابة النموذجية مكتوبة تحت كل سؤال.</div>
+          <div class="mat-meta">
+            <span class="mat-chip">٤٧ صفحة</span>
+            <span class="mat-chip">٢٣ امتحان</span>
+            <span class="mat-chip">PDF</span>
+          </div>
         </div>
         <div class="mat-actions">
           <a class="mat-btn primary" href="exams/exams-final-all23.pdf" download>⬇ تحميل الـPDF</a>
@@ -179,7 +195,7 @@
       <span class="es-title-en">Study Materials | الملازم الدراسية</span>
       <div class="es-title">الملازم الدراسية</div>
       <p>Books, lesson PDFs and revision materials will be available here.</p>
-      <div class="es-note">⏳ المحتوى هيضاف قريبًا</div>
+      <div class="es-note">⏳ ملفات تانية هتضاف قريبًا</div>
     </div>
   </div>
 
