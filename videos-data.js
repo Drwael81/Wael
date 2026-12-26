@@ -667,6 +667,23 @@ const videosData = [
     lessonId: "lesson-particle-model-of-matter",
     lessonHref: "lesson-particle-model-of-matter.html"
   },
+  {
+    id: "video-0W6uAvZUQmI",
+    order: 38,
+    unit: "particles",
+    status: "published",
+    kind: "youtube",
+    videoId: "0W6uAvZUQmI",
+    videoUrl: "https://www.youtube.com/watch?v=0W6uAvZUQmI",
+    thumb: "images/videos/0W6uAvZUQmI.jpg",
+    title: "سرعة الانتشار: صلب ثم سائل ثم غاز",
+    titleEn: "١٠ سبتمبر ٢٠٢٦",
+    desc: "الانتشار في الصلب أبطأ من السائل، والسائل أبطأ من الغاز.",
+    duration: "0:06",
+    publishedAt: "2026-09-10",
+    lessonId: "lesson-particle-model-of-matter",
+    lessonHref: "lesson-particle-model-of-matter.html"
+  },
 ];
 
 /* عناوين عربية مختصرة لصفحات الدروس المرتبطة (تظهر كـ chip على كارت الفيديو) */

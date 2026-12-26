@@ -11,7 +11,7 @@
    4) أي حاجة خارج الموقع (يوتيوب، لينكس فيديو المستخدم) مش بنلمسها خالص.
    ============================================================ */
 
-var CACHE = 'wael-lab-cache-v5';
+var CACHE = 'wael-lab-cache-v6';
 var CACHE_PREFIX = 'wael-lab-cache-';
 var NAV_TIMEOUT = 5000;          // لو النت بطيء أكتر من كده، نعرض المحفوظ
 var WARM_CONCURRENCY = 3;
@@ -199,6 +199,7 @@ var WARM = [
   "images/lesson2-particle-model/plasma-air-purifier.jpg",
   "images/lesson2-particle-model/plasma-ionization.jpg",
   "images/lesson2-particle-model/states-solid-liquid-gas.jpg",
+  "images/videos/0W6uAvZUQmI.jpg",
   "images/videos/1NVqcu4897I.jpg",
   "images/videos/2WUphJf5_os.jpg",
   "images/videos/4v-ISNCCBjU.jpg",
