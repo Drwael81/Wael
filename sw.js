@@ -11,7 +11,7 @@
    4) أي حاجة خارج الموقع (يوتيوب، لينكس فيديو المستخدم) مش بنلمسها خالص.
    ============================================================ */
 
-var CACHE = 'wael-lab-cache-v6';
+var CACHE = 'wael-lab-cache-v7';
 var CACHE_PREFIX = 'wael-lab-cache-';
 var NAV_TIMEOUT = 5000;          // لو النت بطيء أكتر من كده، نعرض المحفوظ
 var WARM_CONCURRENCY = 3;
@@ -208,6 +208,7 @@ var WARM = [
   "images/videos/CwpAozElkhE.jpg",
   "images/videos/ETcfzUEQzX8.jpg",
   "images/videos/EftMP7aw6yM.jpg",
+  "images/videos/GMuofCWwYvk.jpg",
   "images/videos/H62iFjFLMp4.jpg",
   "images/videos/H9YcmgdET7s.jpg",
   "images/videos/Ka5QcuZ_YPg.jpg",

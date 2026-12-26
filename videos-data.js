@@ -37,12 +37,28 @@ const videoUnits = [
   { id: "states", title: "تغيّرات حالة المادة", emoji: "💧" },
   { id: "particles", title: "الجزيئات والانتشار", emoji: "⚛️" },
   { id: "space", title: "علوم الفضاء", emoji: "🚀" },
+  { id: "minerals", title: "تكوين المعادن والتربة", emoji: "💎" },
 ];
 
 const videosData = [
   {
-    id: "video-l-Ze5TO5xoI",
+    id: "video-GMuofCWwYvk",
     order: 1,
+    unit: "minerals",
+    status: "published",
+    kind: "youtube",
+    videoId: "GMuofCWwYvk",
+    videoUrl: "https://www.youtube.com/watch?v=GMuofCWwYvk",
+    thumb: "images/videos/GMuofCWwYvk.jpg",
+    title: "تجربة تكوين بلورات أسيتات الصوديوم | علوم تانية إعدادي",
+    titleEn: "٢٦ ديسمبر ٢٠٢٦",
+    desc: "المحلول المشبع، ثم فوق مشبع بالسخونة، وبعدين عمود البلورات والحرارة اللي بتطلع مع التبلور.",
+    duration: "0:39",
+    publishedAt: "2026-12-26"
+  },
+  {
+    id: "video-l-Ze5TO5xoI",
+    order: 2,
     unit: "space",
     status: "published",
     kind: "youtube",
@@ -57,7 +73,7 @@ const videosData = [
   },
   {
     id: "video-SsMU_alM-c8",
-    order: 2,
+    order: 3,
     unit: "nutrients",
     status: "published",
     kind: "youtube",
@@ -74,7 +90,7 @@ const videosData = [
   },
   {
     id: "video-YHVo0hF2f9M",
-    order: 3,
+    order: 4,
     unit: "nutrients",
     status: "published",
     kind: "youtube",
@@ -91,7 +107,7 @@ const videosData = [
   },
   {
     id: "video-MkBR3anDB-E",
-    order: 4,
+    order: 5,
     unit: "nutrients",
     status: "published",
     kind: "youtube",
@@ -108,7 +124,7 @@ const videosData = [
   },
   {
     id: "video-XMdx8Tx5mos",
-    order: 5,
+    order: 6,
     unit: "nutrients",
     status: "published",
     kind: "youtube",
@@ -125,7 +141,7 @@ const videosData = [
   },
   {
     id: "video-KkspDhQhL7k",
-    order: 6,
+    order: 7,
     unit: "reactions",
     status: "published",
     kind: "youtube",
@@ -142,7 +158,7 @@ const videosData = [
   },
   {
     id: "video-ljfXGVAB9lg",
-    order: 7,
+    order: 8,
     unit: "reactions",
     status: "published",
     kind: "youtube",
@@ -159,7 +175,7 @@ const videosData = [
   },
   {
     id: "video-Ka5QcuZ_YPg",
-    order: 8,
+    order: 9,
     unit: "reactions",
     status: "published",
     kind: "youtube",
@@ -176,7 +192,7 @@ const videosData = [
   },
   {
     id: "video-H62iFjFLMp4",
-    order: 9,
+    order: 10,
     unit: "reactions",
     status: "published",
     kind: "youtube",
@@ -193,7 +209,7 @@ const videosData = [
   },
   {
     id: "video-_PqLXlw7FOw",
-    order: 10,
+    order: 11,
     unit: "reactions",
     status: "published",
     kind: "youtube",
@@ -210,7 +226,7 @@ const videosData = [
   },
   {
     id: "video-a30of4K981k",
-    order: 11,
+    order: 12,
     unit: "reactions",
     status: "published",
     kind: "youtube",
@@ -227,7 +243,7 @@ const videosData = [
   },
   {
     id: "video-H9YcmgdET7s",
-    order: 12,
+    order: 13,
     unit: "reactions",
     status: "published",
     kind: "youtube",
@@ -244,7 +260,7 @@ const videosData = [
   },
   {
     id: "video-CwpAozElkhE",
-    order: 13,
+    order: 14,
     unit: "reactions",
     status: "published",
     kind: "youtube",
@@ -261,7 +277,7 @@ const videosData = [
   },
   {
     id: "video-V3R2buReCgw",
-    order: 14,
+    order: 15,
     unit: "reactions",
     status: "published",
     kind: "youtube",
@@ -278,7 +294,7 @@ const videosData = [
   },
   {
     id: "video-4v-ISNCCBjU",
-    order: 15,
+    order: 16,
     unit: "heat-transfer",
     status: "published",
     kind: "youtube",
@@ -295,7 +311,7 @@ const videosData = [
   },
   {
     id: "video-p6vKxB4PmlY",
-    order: 16,
+    order: 17,
     unit: "heat-transfer",
     status: "published",
     kind: "youtube",
@@ -312,7 +328,7 @@ const videosData = [
   },
   {
     id: "video-fct0Llr55Q0",
-    order: 17,
+    order: 18,
     unit: "heat-transfer",
     status: "published",
     kind: "youtube",
@@ -329,7 +345,7 @@ const videosData = [
   },
   {
     id: "video-o2auhv2CDb8",
-    order: 18,
+    order: 19,
     unit: "heat-transfer",
     status: "published",
     kind: "youtube",
@@ -346,7 +362,7 @@ const videosData = [
   },
   {
     id: "video-96RHCx9fkPo",
-    order: 19,
+    order: 20,
     unit: "heat-transfer",
     status: "published",
     kind: "youtube",
@@ -363,7 +379,7 @@ const videosData = [
   },
   {
     id: "video-2WUphJf5_os",
-    order: 20,
+    order: 21,
     unit: "heat-transfer",
     status: "published",
     kind: "youtube",
@@ -380,7 +396,7 @@ const videosData = [
   },
   {
     id: "video-tbWMZvBCDwI",
-    order: 21,
+    order: 22,
     unit: "heat-transfer",
     status: "published",
     kind: "youtube",
@@ -397,7 +413,7 @@ const videosData = [
   },
   {
     id: "video-lbsBJu4amXw",
-    order: 22,
+    order: 23,
     unit: "heat-transfer",
     status: "published",
     kind: "youtube",
@@ -414,7 +430,7 @@ const videosData = [
   },
   {
     id: "video-EftMP7aw6yM",
-    order: 23,
+    order: 24,
     unit: "heat-temp",
     status: "published",
     kind: "youtube",
@@ -431,7 +447,7 @@ const videosData = [
   },
   {
     id: "video-dtuWmeHPT54",
-    order: 24,
+    order: 25,
     unit: "heat-temp",
     status: "published",
     kind: "youtube",
@@ -448,7 +464,7 @@ const videosData = [
   },
   {
     id: "video-RiV9B0rLR1w",
-    order: 25,
+    order: 26,
     unit: "heat-temp",
     status: "published",
     kind: "youtube",
@@ -465,7 +481,7 @@ const videosData = [
   },
   {
     id: "video-ETcfzUEQzX8",
-    order: 26,
+    order: 27,
     unit: "states",
     status: "published",
     kind: "youtube",
@@ -482,7 +498,7 @@ const videosData = [
   },
   {
     id: "video-fqCoYAA5h9Q",
-    order: 27,
+    order: 28,
     unit: "states",
     status: "published",
     kind: "youtube",
@@ -499,7 +515,7 @@ const videosData = [
   },
   {
     id: "video-UJNDTZ63nAc",
-    order: 28,
+    order: 29,
     unit: "states",
     status: "published",
     kind: "youtube",
@@ -516,7 +532,7 @@ const videosData = [
   },
   {
     id: "video-N9yCE1-H5gs",
-    order: 29,
+    order: 30,
     unit: "states",
     status: "published",
     kind: "youtube",
@@ -533,7 +549,7 @@ const videosData = [
   },
   {
     id: "video-N11AEocOfM8",
-    order: 30,
+    order: 31,
     unit: "states",
     status: "published",
     kind: "youtube",
@@ -550,7 +566,7 @@ const videosData = [
   },
   {
     id: "video-zLie1LUGbdA",
-    order: 31,
+    order: 32,
     unit: "states",
     status: "published",
     kind: "youtube",
@@ -567,7 +583,7 @@ const videosData = [
   },
   {
     id: "video-THjJ7alcSMY",
-    order: 32,
+    order: 33,
     unit: "particles",
     status: "published",
     kind: "youtube",
@@ -584,7 +600,7 @@ const videosData = [
   },
   {
     id: "video-b7Wd2z3t3nI",
-    order: 33,
+    order: 34,
     unit: "particles",
     status: "published",
     kind: "youtube",
@@ -601,7 +617,7 @@ const videosData = [
   },
   {
     id: "video-1NVqcu4897I",
-    order: 34,
+    order: 35,
     unit: "particles",
     status: "published",
     kind: "youtube",
@@ -618,7 +634,7 @@ const videosData = [
   },
   {
     id: "video-i0RTLlfQmLA",
-    order: 35,
+    order: 36,
     unit: "particles",
     status: "published",
     kind: "youtube",
@@ -635,7 +651,7 @@ const videosData = [
   },
   {
     id: "video-RVIJh4wx4s8",
-    order: 36,
+    order: 37,
     unit: "particles",
     status: "published",
     kind: "youtube",
@@ -652,7 +668,7 @@ const videosData = [
   },
   {
     id: "video-9IkApe6ImOg",
-    order: 37,
+    order: 38,
     unit: "particles",
     status: "published",
     kind: "youtube",
@@ -669,7 +685,7 @@ const videosData = [
   },
   {
     id: "video-0W6uAvZUQmI",
-    order: 38,
+    order: 39,
     unit: "particles",
     status: "published",
     kind: "youtube",

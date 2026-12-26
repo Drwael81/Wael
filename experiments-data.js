@@ -4,7 +4,7 @@
    بتستخدم لـ:
      1) عدّادات الأقسام في الصفحة الرئيسية بشكل تلقائي
      2) أي ميزات مستقبلية (فلترة / بحث / فهرس جانبي)
-   ملاحظة: المجموع لازم يكون ٥٠ تجربة (٢٢ قسم داخل index.html + تجارب ٢٣-٥٠ كصفحات مستقلة: exp23-balloon.html / exp24-precipitate.html / exp25-colour-change.html / exp26-gas-evolution.html / exp27-light-heat.html / exp28-ammonia-indicator.html / exp29-limewater-milky.html / exp30-sugar-burning.html / exp31-soap-making.html / exp32-daily-life.html / exp33-physical-vs.html / exp34-equations.html / exp35-conservation-mass.html / exp36-glucose-benedict.html / exp37-starch-iodine.html / exp38-fats-sudan.html / exp39-proteins-biuret.html / exp40-van-helmont.html / exp41-photorealistic.html / exp42-ball-stick.html / exp43-chlorophyll-light.html / exp44-gas-tests.html / exp45-gas-exchange.html / exp46-mouse-plant.html / exp47-leaves-flasks.html / exp48-photosynthesis-respiration.html / exp49-methylene-blue.html / exp50-sodium-acetate.html)
+   ملاحظة: المجموع لازم يكون ٥١ تجربة (٢٢ قسم داخل index.html + تجارب ٢٣-٥١ كصفحات مستقلة: exp23-balloon.html / exp24-precipitate.html / exp25-colour-change.html / exp26-gas-evolution.html / exp27-light-heat.html / exp28-ammonia-indicator.html / exp29-limewater-milky.html / exp30-sugar-burning.html / exp31-soap-making.html / exp32-daily-life.html / exp33-physical-vs.html / exp34-equations.html / exp35-conservation-mass.html / exp36-glucose-benedict.html / exp37-starch-iodine.html / exp38-fats-sudan.html / exp39-proteins-biuret.html / exp40-van-helmont.html / exp41-photorealistic.html / exp42-ball-stick.html / exp43-chlorophyll-light.html / exp44-gas-tests.html / exp45-gas-exchange.html / exp46-mouse-plant.html / exp47-leaves-flasks.html / exp48-photosynthesis-respiration.html / exp49-methylene-blue.html / exp50-sodium-acetate.html / exp51-photosynthesis-sim.html)
    ============================================================ */
 
 const experimentsData = [
@@ -57,6 +57,6 @@ const experimentsData = [
   { id: 'exp-47', order: 47, file: 'exp47-leaves-flasks.html', category: 'biology',            title: 'أوراق وقوارير',                          topic: 'الأوراق والقوارير · تبادل الغازات' },
   { id: 'exp-48', order: 48, file: 'exp48-photosynthesis-respiration.html', category: 'biology',            title: 'البناء والتنفس معاً',                     topic: 'البناء الضوئي والتنفس' },
   { id: 'exp-49', order: 49, file: 'exp49-methylene-blue.html', category: 'biology',            title: 'ميثيلين بلو',                             topic: 'التنفس في الكائنات الحية' },
-  { id: 'exp-50', order: 50, featured: true, file: 'exp50-sodium-acetate.html', category: 'chemical-reactions', title: 'أسيتات الصوديوم',                          topic: 'تجمد فوري · تغير كيميائي فيزيائي' },
+  { id: 'exp-50', order: 50, featured: true, file: 'exp50-sodium-acetate.html', category: 'chemical-reactions', title: 'أسيتات الصوديوم',                          topic: 'التبلور · تكوين البلورات' },
   { id: 'exp-51', order: 51, file: 'exp51-photosynthesis-sim.html', category: 'biology',        title: 'محاكاة البناء الضوئي',                    topic: 'البناء الضوئي · محاكاة تفاعلية' },
 ];
