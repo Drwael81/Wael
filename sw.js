@@ -11,7 +11,7 @@
    4) أي حاجة خارج الموقع (يوتيوب، لينكس فيديو المستخدم) مش بنلمسها خالص.
    ============================================================ */
 
-var CACHE = 'wael-lab-cache-v9';
+var CACHE = 'wael-lab-cache-v10';
 var CACHE_PREFIX = 'wael-lab-cache-';
 var NAV_TIMEOUT = 5000;          // لو النت بطيء أكتر من كده، نعرض المحفوظ
 var WARM_CONCURRENCY = 3;
@@ -26,6 +26,7 @@ var CORE = [
   "style.css",
   "assets/css/experiments.css",
   "assets/css/site-nav.css",
+  "assets/css/year-term.css",
   "site-nav.js",
   "assets/js/site-nav.js",
   "site-enhance.js",

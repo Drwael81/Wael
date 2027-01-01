@@ -19,6 +19,7 @@
 <!-- Design System (Phase 1) — بيغيّر قيم متغيرات الألوان القديمة فقط، صفر تأثير على بنية التجارب -->
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="assets/css/home-v2.css">
+<link rel="stylesheet" href="assets/css/year-term.css">
 <!-- Experiments Metadata (Phase 2 data layer) — id/category/order فقط، مش محتوى -->
 <script src="experiments-data.js"></script>
 <!-- Lessons + Quizzes data layers — لعدّادات الرئيسية الديناميكية -->
@@ -66,6 +67,54 @@
   <a id="top"></a>
 
   <main class="wrap">
+
+    <!-- ============ اختيار الصف والترم ============ -->
+    <section class="yt" id="yt" aria-labelledby="ytYearLabel">
+      <span class="yt-label" id="ytYearLabel">الصف</span>
+      <div class="yt-years" id="ytYears" role="group" aria-labelledby="ytYearLabel">
+        <button type="button" class="yt-chip" data-year="p1" aria-pressed="false">أولى إعدادي</button>
+        <button type="button" class="yt-chip is-on" data-year="p2" aria-pressed="true">تانية إعدادي</button>
+        <button type="button" class="yt-chip" data-year="p3" aria-pressed="false">تالتة إعدادي</button>
+        <button type="button" class="yt-chip" data-year="s1" aria-pressed="false">أولى ثانوي</button>
+      </div>
+
+      <span class="yt-label" id="ytTermLabel" style="margin-top:13px">الترم</span>
+      <div class="yt-terms" id="ytTerms" role="group" aria-labelledby="ytTermLabel">
+        <button type="button" class="yt-term is-on" data-term="t1" aria-pressed="true">
+          <span class="yt-term-name">الترم الأول</span>
+          <span class="yt-term-sub" id="ytTerm1Sub">العلوم · المحتوى متاح</span>
+          <span class="yt-term-check" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="yt-term" data-term="t2" aria-pressed="false">
+          <span class="yt-soon">قريبًا</span>
+          <span class="yt-term-name">الترم التاني</span>
+          <span class="yt-term-sub">هيفتح مع بداية الترم التاني</span>
+        </button>
+      </div>
+
+      <p class="yt-note">كل حاجة للصف والترم اللي تختارهم — في مكان واحد.</p>
+    </section>
+
+    <!-- ============ حالة «قريبًا» للصفوف والترم اللي لسه بتتجهز ============ -->
+    <section class="soon" id="soonPanel" aria-label="المحتوى لسه بيتجهز">
+      <p class="soon-what">بتشوف: <b id="soonCombo">أولى ثانوي · الترم الأول</b></p>
+      <p class="soon-lead">المحتوى ده لسه بيتجهز إن شاء الله — أول ما يخلص هتلاقيه هنا على طول. لحد ساعتها تقدر تدخل أي قسم من الأقسام العامة تحت.</p>
+      <div class="soon-grid">
+        <div class="soon-card"><span class="soon-ico">⚗️</span><span class="soon-name">التجارب</span><span class="soon-badge">قريبًا</span></div>
+        <div class="soon-card"><span class="soon-ico">📘</span><span class="soon-name">الدروس</span><span class="soon-badge">قريبًا</span></div>
+        <div class="soon-card"><span class="soon-ico t-teal">🗂️</span><span class="soon-name">امتحانات المحافظات</span><span class="soon-badge">قريبًا</span></div>
+        <div class="soon-card"><span class="soon-ico t-teal">✏️</span><span class="soon-name">الاختبارات</span><span class="soon-badge">قريبًا</span></div>
+        <div class="soon-card"><span class="soon-ico t-amber">▶️</span><span class="soon-name">الفيديوهات</span><span class="soon-badge">قريبًا</span></div>
+        <div class="soon-card"><span class="soon-ico t-amber">⬇️</span><span class="soon-name">الملازم</span><span class="soon-badge">قريبًا</span></div>
+      </div>
+
+      <div class="soon-sep">أقسام عامة</div>
+      <div class="soon-general">
+        <a class="gen-card" href="https://gofile.io/d/2wgsbwOH" target="_blank" rel="noopener"><span class="gen-ico">📱</span><span>تطبيق أندرويد</span></a>
+        <a class="gen-card" href="mystery-lab.html"><span class="gen-ico">🕵️</span><span>Mystery Lab</span></a>
+        <a class="gen-card" href="science-craft.html"><span class="gen-ico">🎮</span><span>Science Craft</span></a>
+      </div>
+    </section>
 
     <!-- ============ شريط تحميل تطبيق أندرويد ============ -->
     <section class="app-bar" id="appBar" aria-label="تطبيق الموقع على أندرويد">
@@ -361,6 +410,68 @@
     </script>
 
   </main>
+
+  <!-- اختيار الصف والترم: بيحفظ الاختيار على الجهاز، والمحتوى الحالي هو تانية إعدادي · الترم الأول -->
+  <script>
+    (function () {
+      var KEY = 'wael-grade-term-v1';
+      var LIVE = { y: 'p2', t: 't1' };
+      var YEAR_NAMES = { p1: 'أولى إعدادي', p2: 'تانية إعدادي', p3: 'تالتة إعدادي', s1: 'أولى ثانوي' };
+      var TERM_NAMES = { t1: 'الترم الأول', t2: 'الترم التاني' };
+      var SUBJECT = { p1: 'العلوم', p2: 'العلوم', p3: 'العلوم', s1: 'علوم متكاملة' };
+
+      var years = [].slice.call(document.querySelectorAll('#ytYears .yt-chip'));
+      var terms = [].slice.call(document.querySelectorAll('#ytTerms .yt-term'));
+      var combo = document.getElementById('soonCombo');
+      var term1Sub = document.getElementById('ytTerm1Sub');
+      if (!years.length || !terms.length) return;
+
+      var state = { y: LIVE.y, t: LIVE.t };
+      try {
+        var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (saved && YEAR_NAMES[saved.y] && TERM_NAMES[saved.t]) state = { y: saved.y, t: saved.t };
+      } catch (e) {}
+
+      function isLive() { return state.y === LIVE.y && state.t === LIVE.t; }
+
+      function render() {
+        years.forEach(function (b) {
+          var on = b.getAttribute('data-year') === state.y;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        terms.forEach(function (b) {
+          var on = b.getAttribute('data-term') === state.t;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        if (term1Sub) term1Sub.textContent = SUBJECT[state.y] + ' · ' + (isLive() ? 'المحتوى متاح' : 'المحتوى بيتجهز');
+        if (combo) combo.textContent = YEAR_NAMES[state.y] + ' · ' + TERM_NAMES[state.t];
+        document.body.classList.toggle('soon-mode', !isLive());
+      }
+
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      years.forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.y = b.getAttribute('data-year');
+          save();
+          render();
+        });
+      });
+      terms.forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.t = b.getAttribute('data-term');
+          save();
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
 
   <footer class="site-footer">
     <div class="footer-inner">
