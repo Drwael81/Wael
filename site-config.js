@@ -20,7 +20,7 @@ const SITE_CONFIG = {
   /* --- الهوية الحالية (مرجعية، مطابقة للنصوص المعروضة) --- */
   siteName: 'Funny Science Lab',
   siteShort: 'Science Lab',
-  brandText: '2nd Prep. Funny Science lab',
+  brandText: 'Funny Science lab',
 
   siteAuthor: 'Dr. Wael Aboagiza',
 

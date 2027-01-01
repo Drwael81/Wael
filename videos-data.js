@@ -1,5 +1,5 @@
 /* =====================================================================
-   www.2nd Prep. Funny Science Lab — VIDEO LEARNING DATA
+   www.Funny Science Lab — VIDEO LEARNING DATA
    =====================================================================
    طبقة بيانات فيديوهات قناة يوتيوب «Funny Science By Dr Wael Aboagiza».
    المصدر الوحيد لكروت قسم الفيديوهات (videos.html) وقسم «أحدث الفيديوهات»
